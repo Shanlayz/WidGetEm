@@ -1,0 +1,105 @@
+{
+  "expo": {
+    "name": "Widgetem",
+    "slug": "widgetem",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "widgetem",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "bundleIdentifier": "com.mikhhakimisteam.widgetem",
+      "icon": "./assets/expo.icon",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/images/android-icon-foreground.png",
+        "backgroundImage": "./assets/images/android-icon-background.png",
+        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "output": "single",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#208AEF",
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 76
+        }
+      ],
+      [
+        "expo-widgets",
+        {
+          "bundleIdentifier": "com.mikhhakimisteam.widgetem.ExpoWidgetsTarget",
+          "groupIdentifier": "group.com.mikhhakimisteam.widgetem",
+          "widgets": [
+            {
+              "name": "DotClock",
+              "displayName": "Dot Clock",
+              "description": "A quiet dot-matrix clock",
+              "ios": {
+                "supportedFamilies": [
+                  "systemSmall",
+                  "systemMedium"
+                ],
+                "initialLayout": "src/widgets/dot-clock.ios.tsx"
+              },
+              "android": null
+            },
+            {
+              "name": "YearProgress",
+              "displayName": "Year Progress",
+              "description": "Every day of your year as a dot",
+              "ios": {
+                "supportedFamilies": [
+                  "systemSmall",
+                  "systemMedium"
+                ],
+                "initialLayout": "src/widgets/year-progress.ios.tsx"
+              },
+              "android": null
+            },
+            {
+              "name": "RetroCalendar",
+              "displayName": "Retro Calendar",
+              "description": "Your month with today in focus",
+              "ios": {
+                "supportedFamilies": [
+                  "systemSmall",
+                  "systemMedium"
+                ],
+                "initialLayout": "src/widgets/retro-calendar.ios.tsx"
+              },
+              "android": null
+            }
+          ]
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "99926925-276d-475e-857c-568fd0d2a053"
+      }
+    },
+    "owner": "mikhhakimis-team"
+  }
+}
