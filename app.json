@@ -81,6 +81,71 @@
                 "initialLayout": "src/widgets/retro-calendar.ios.tsx"
               },
               "android": null
+            },
+            {
+              "name": "MorseClock",
+              "displayName": "Morse Clock",
+              "description": "Time in dots and dashes",
+              "ios": {
+                "supportedFamilies": [
+                  "systemSmall",
+                  "systemMedium"
+                ],
+                "initialLayout": "src/widgets/morse-clock.ios.tsx"
+              },
+              "android": null
+            },
+            {
+              "name": "MinimalDateTime",
+              "displayName": "Minimal Date Time",
+              "description": "Time and date with one accent",
+              "ios": {
+                "supportedFamilies": [
+                  "systemSmall",
+                  "systemMedium"
+                ],
+                "initialLayout": "src/widgets/minimal-date-time.ios.tsx"
+              },
+              "android": null
+            },
+            {
+              "name": "Dayloader",
+              "displayName": "Dayloader",
+              "description": "Your day filling up one hour at a time",
+              "ios": {
+                "supportedFamilies": [
+                  "systemSmall",
+                  "systemMedium"
+                ],
+                "initialLayout": "src/widgets/dayloader.ios.tsx"
+              },
+              "android": null
+            },
+            {
+              "name": "MinimalCalendar",
+              "displayName": "Minimal Calendar",
+              "description": "Two quiet weeks with today in focus",
+              "ios": {
+                "supportedFamilies": [
+                  "systemSmall",
+                  "systemMedium"
+                ],
+                "initialLayout": "src/widgets/minimal-calendar.ios.tsx"
+              },
+              "android": null
+            },
+            {
+              "name": "MonthProgress",
+              "displayName": "Month Progress",
+              "description": "Every day of the current month as a dot",
+              "ios": {
+                "supportedFamilies": [
+                  "systemSmall",
+                  "systemMedium"
+                ],
+                "initialLayout": "src/widgets/month-progress.ios.tsx"
+              },
+              "android": null
             }
           ]
         }

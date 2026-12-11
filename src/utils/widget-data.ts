@@ -170,3 +170,170 @@ export function getRetroCalendarProps(date: Date, theme: WidgetTheme): RetroCale
     secondary: theme.secondary,
   };
 }
+
+export type MorseClockWidgetProps = {
+  morseHours: string;
+  morseMinutes: string;
+  dayLabel: string;
+  accent: string;
+  background: string;
+  foreground: string;
+  muted: string;
+  secondary: string;
+};
+
+export type MinimalDateTimeWidgetProps = {
+  hours: string;
+  minutes: string;
+  dayLabel: string;
+  accent: string;
+  background: string;
+  foreground: string;
+  muted: string;
+  secondary: string;
+};
+
+export type DayloaderWidgetProps = {
+  percent: number;
+  progress: number;
+  hoursElapsed: number;
+  minutesElapsed: number;
+  accent: string;
+  background: string;
+  foreground: string;
+  muted: string;
+  secondary: string;
+};
+
+export type MiniCalendarDay = CalendarDay & {
+  weekday: string;
+};
+
+export type MinimalCalendarWidgetProps = {
+  monthLabel: string;
+  weekdays: string[];
+  days: MiniCalendarDay[];
+  accent: string;
+  background: string;
+  foreground: string;
+  muted: string;
+  secondary: string;
+};
+
+export type MonthProgressWidgetProps = {
+  monthLabel: string;
+  percent: number;
+  progress: number;
+  daysElapsed: number;
+  daysTotal: number;
+  accent: string;
+  background: string;
+  foreground: string;
+  muted: string;
+  secondary: string;
+};
+
+const MORSE_DIGITS = ['-----', '.----', '..---', '...--', '....-', '.....', '-....', '--...', '---..', '----.'];
+
+function toMorse(value: number): string {
+  return String(value)
+    .padStart(2, '0')
+    .split('')
+    .map((digit) => MORSE_DIGITS[Number(digit)])
+    .join(' ');
+}
+
+export function getMorseClockProps(date: Date, theme: WidgetTheme): MorseClockWidgetProps {
+  return {
+    morseHours: toMorse(date.getHours()),
+    morseMinutes: toMorse(date.getMinutes()),
+    dayLabel: date
+      .toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })
+      .toUpperCase(),
+    accent: theme.accent,
+    background: theme.background,
+    foreground: theme.foreground,
+    muted: theme.muted,
+    secondary: theme.secondary,
+  };
+}
+
+export function getMinimalDateTimeProps(date: Date, theme: WidgetTheme): MinimalDateTimeWidgetProps {
+  return {
+    hours: String(date.getHours()).padStart(2, '0'),
+    minutes: String(date.getMinutes()).padStart(2, '0'),
+    dayLabel: date
+      .toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })
+      .toUpperCase(),
+    accent: theme.accent,
+    background: theme.background,
+    foreground: theme.foreground,
+    muted: theme.muted,
+    secondary: theme.secondary,
+  };
+}
+
+export function getDayloaderProps(date: Date, theme: WidgetTheme): DayloaderWidgetProps {
+  const minutesElapsed = date.getHours() * 60 + date.getMinutes();
+  const progress = minutesElapsed / 1440;
+
+  return {
+    percent: Math.floor(progress * 100),
+    progress,
+    hoursElapsed: date.getHours(),
+    minutesElapsed,
+    accent: theme.accent,
+    background: theme.background,
+    foreground: theme.foreground,
+    muted: theme.muted,
+    secondary: theme.secondary,
+  };
+}
+
+export function getMinimalCalendarProps(date: Date, theme: WidgetTheme): MinimalCalendarWidgetProps {
+  const start = new Date(date.getFullYear(), date.getMonth(), date.getDate() - date.getDay());
+  const days = Array.from({ length: 14 }, (_, index) => {
+    const day = new Date(start.getFullYear(), start.getMonth(), start.getDate() + index);
+    const today =
+      day.getFullYear() === date.getFullYear() &&
+      day.getMonth() === date.getMonth() &&
+      day.getDate() === date.getDate();
+
+    return {
+      day: day.getDate(),
+      weekday: day.toLocaleDateString('en-US', { weekday: 'narrow' }),
+      today,
+      current: true,
+    };
+  });
+
+  return {
+    monthLabel: date.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }).toUpperCase(),
+    weekdays: days.slice(0, 7).map((day) => day.weekday),
+    days,
+    accent: theme.accent,
+    background: theme.background,
+    foreground: theme.foreground,
+    muted: theme.muted,
+    secondary: theme.secondary,
+  };
+}
+
+export function getMonthProgressProps(date: Date, theme: WidgetTheme): MonthProgressWidgetProps {
+  const daysTotal = new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate();
+  const daysElapsed = date.getDate();
+  const progress = daysElapsed / daysTotal;
+
+  return {
+    monthLabel: date.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }).toUpperCase(),
+    percent: Math.floor(progress * 100),
+    progress,
+    daysElapsed,
+    daysTotal,
+    accent: theme.accent,
+    background: theme.background,
+    foreground: theme.foreground,
+    muted: theme.muted,
+    secondary: theme.secondary,
+  };
+}

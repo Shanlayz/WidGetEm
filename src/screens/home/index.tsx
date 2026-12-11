@@ -5,7 +5,12 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { WidgetCard } from '@/components/widget-card';
+import { DayloaderPreview } from '@/components/widget-previews/dayloader-preview';
 import { DotClockPreview } from '@/components/widget-previews/dot-clock-preview';
+import { MinimalCalendarPreview } from '@/components/widget-previews/minimal-calendar-preview';
+import { MinimalDateTimePreview } from '@/components/widget-previews/minimal-date-time-preview';
+import { MonthProgressPreview } from '@/components/widget-previews/month-progress-preview';
+import { MorseClockPreview } from '@/components/widget-previews/morse-clock-preview';
 import { RetroCalendarPreview } from '@/components/widget-previews/retro-calendar-preview';
 import { YearProgressPreview } from '@/components/widget-previews/year-progress-preview';
 import { Spacing } from '@/constants/theme';
@@ -13,7 +18,12 @@ import { useTheme } from '@/hooks/use-theme';
 import { useWidgetPreferences } from '@/hooks/use-widget-preferences';
 import { syncWidgets } from '@/services/widget-updater';
 import {
+  getDayloaderProps,
   getDotClockProps,
+  getMinimalCalendarProps,
+  getMinimalDateTimeProps,
+  getMonthProgressProps,
+  getMorseClockProps,
   getRetroCalendarProps,
   getYearProgressProps,
   WIDGET_THEMES,
@@ -107,10 +117,40 @@ export function HomeScreen() {
           <DotClockPreview props={getDotClockProps(now, theme)} />
         </WidgetCard>
         <WidgetCard
+          title="Morse Clock"
+          description="Time translated into dots and dashes."
+          family="SMALL + MEDIUM">
+          <MorseClockPreview props={getMorseClockProps(now, theme)} />
+        </WidgetCard>
+        <WidgetCard
+          title="Minimal Date Time"
+          description="Just the time and date, with one accent."
+          family="SMALL + MEDIUM">
+          <MinimalDateTimePreview props={getMinimalDateTimeProps(now, theme)} />
+        </WidgetCard>
+        <WidgetCard
+          title="Dayloader"
+          description="Twenty-four hours, one dot at a time."
+          family="SMALL + MEDIUM">
+          <DayloaderPreview props={getDayloaderProps(now, theme)} />
+        </WidgetCard>
+        <WidgetCard
           title="Year Progress"
           description="Every day as a dot. Watch the year take shape."
           family="SMALL + MEDIUM">
           <YearProgressPreview props={getYearProgressProps(now, theme)} />
+        </WidgetCard>
+        <WidgetCard
+          title="Month Progress"
+          description="Watch the current month fill in."
+          family="SMALL + MEDIUM">
+          <MonthProgressPreview props={getMonthProgressProps(now, theme)} />
+        </WidgetCard>
+        <WidgetCard
+          title="Minimal Calendar"
+          description="Two quiet weeks with today highlighted."
+          family="SMALL + MEDIUM">
+          <MinimalCalendarPreview props={getMinimalCalendarProps(now, theme)} />
         </WidgetCard>
         <WidgetCard
           title="Retro Calendar"

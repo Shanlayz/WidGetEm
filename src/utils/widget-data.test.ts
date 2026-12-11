@@ -4,7 +4,12 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import {
+  getDayloaderProps,
   getDotClockProps,
+  getMinimalCalendarProps,
+  getMinimalDateTimeProps,
+  getMonthProgressProps,
+  getMorseClockProps,
   getRetroCalendarProps,
   getWidgetTheme,
   getYearProgressProps,
@@ -45,6 +50,42 @@ test('calendar creates six weeks and highlights only the current date', () => {
   assert.equal(props.days[12].day, 11);
   assert.equal(props.days[12].today, true);
   assert.equal(props.days.filter((day) => day.today).length, 1);
+});
+
+test('new clock widgets format Morse, minimal time, and day progress', () => {
+  const date = new Date(2026, 11, 11, 9, 41);
+  const morse = getMorseClockProps(date, theme);
+  const minimal = getMinimalDateTimeProps(date, theme);
+  const dayloader = getDayloaderProps(date, theme);
+
+  assert.equal(morse.morseHours, '----- ----.');
+  assert.equal(morse.morseMinutes, '....- .----');
+  assert.equal(minimal.hours, '09');
+  assert.equal(minimal.minutes, '41');
+  assert.equal(dayloader.minutesElapsed, 581);
+  assert.equal(dayloader.hoursElapsed, 9);
+  assert.equal(dayloader.percent, 40);
+});
+
+test('minimal calendar spans two weeks from Sunday and highlights today once', () => {
+  const props = getMinimalCalendarProps(new Date(2026, 11, 11), theme);
+
+  assert.equal(props.days.length, 14);
+  assert.equal(props.days[0].day, 6);
+  assert.equal(props.days[5].day, 11);
+  assert.equal(props.days[5].today, true);
+  assert.equal(props.days[13].day, 19);
+  assert.equal(props.days.filter((day) => day.today).length, 1);
+});
+
+test('month progress uses the current month length', () => {
+  const current = getMonthProgressProps(new Date(2026, 11, 11), theme);
+  const last = getMonthProgressProps(new Date(2026, 11, 31), theme);
+
+  assert.equal(current.daysTotal, 31);
+  assert.equal(current.daysElapsed, 11);
+  assert.equal(current.percent, 35);
+  assert.equal(last.percent, 100);
 });
 
 test('unknown theme names fall back to Terminal', () => {

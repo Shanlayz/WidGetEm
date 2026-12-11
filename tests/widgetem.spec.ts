@@ -25,6 +25,11 @@ test('gallery renders every widget, switches themes, persists, and reports previ
   await expect(page.getByText('Dot Clock', { exact: true })).toBeVisible();
   await expect(page.getByText('Year Progress', { exact: true })).toBeVisible();
   await expect(page.getByText('Retro Calendar', { exact: true })).toBeVisible();
+  await expect(page.getByText('Morse Clock', { exact: true })).toBeVisible();
+  await expect(page.getByText('Minimal Date Time', { exact: true })).toBeVisible();
+  await expect(page.getByText('Dayloader', { exact: true })).toBeVisible();
+  await expect(page.getByText('Month Progress', { exact: true })).toBeVisible();
+  await expect(page.getByText('Minimal Calendar', { exact: true })).toBeVisible();
 
   for (const theme of themes) {
     const button = page.getByRole('button', {
