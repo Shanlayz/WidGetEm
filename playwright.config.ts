@@ -12,7 +12,9 @@ export default defineConfig({
     browserName: 'chromium',
     colorScheme: 'dark',
     deviceScaleFactor: 1,
+    geolocation: { latitude: 3.139, longitude: 101.6869 },
     headless: true,
+    permissions: ['geolocation'],
     viewport: { width: 1280, height: 900 },
   },
   webServer: {

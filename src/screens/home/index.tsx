@@ -5,6 +5,13 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { WidgetCard } from '@/components/widget-card';
+import {
+  CurrentWeatherPreview,
+  HourlyForecastPreview,
+  LockWeatherPreview,
+  SunTimesPreview,
+  WeeklyWeatherPreview,
+} from '@/components/weather-previews';
 import { DayloaderPreview } from '@/components/widget-previews/dayloader-preview';
 import { DotClockPreview } from '@/components/widget-previews/dot-clock-preview';
 import { MinimalCalendarPreview } from '@/components/widget-previews/minimal-calendar-preview';
@@ -15,8 +22,16 @@ import { RetroCalendarPreview } from '@/components/widget-previews/retro-calenda
 import { YearProgressPreview } from '@/components/widget-previews/year-progress-preview';
 import { Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
+import { useWeather } from '@/hooks/use-weather';
 import { useWidgetPreferences } from '@/hooks/use-widget-preferences';
 import { syncWidgets } from '@/services/widget-updater';
+import {
+  getCurrentWeatherProps,
+  getHourlyForecastProps,
+  getLockWeatherProps,
+  getSunTimesProps,
+  getWeeklyWeatherProps,
+} from '@/utils/weather-data';
 import {
   getDayloaderProps,
   getDotClockProps,
@@ -31,6 +46,7 @@ import {
 
 export function HomeScreen() {
   const appTheme = useTheme();
+  const { weather, syncTheme } = useWeather();
   const { ready, theme, themeId, selectTheme } = useWidgetPreferences();
   const [now, setNow] = useState(() => new Date());
   const [syncMessage, setSyncMessage] = useState('');
@@ -39,6 +55,10 @@ export function HomeScreen() {
     const timer = setInterval(() => setNow(new Date()), 60000);
     return () => clearInterval(timer);
   }, []);
+
+  useEffect(() => {
+    syncTheme(theme);
+  }, [syncTheme, theme]);
 
   useEffect(() => {
     if (ready) {
@@ -159,6 +179,42 @@ export function HomeScreen() {
           <RetroCalendarPreview props={getRetroCalendarProps(now, theme)} />
         </WidgetCard>
       </ThemedView>
+
+      {weather ? (
+        <ThemedView style={styles.section}>
+          <ThemedText style={styles.sectionTitle}>Weather collection</ThemedText>
+          <WidgetCard
+            title="Current Weather"
+            description="Live conditions, feels-like temperature, and daily range."
+            family="SMALL + MEDIUM">
+            <CurrentWeatherPreview props={getCurrentWeatherProps(weather, theme)} />
+          </WidgetCard>
+          <WidgetCard
+            title="Hourly Forecast"
+            description="The next few hours with precipitation chance."
+            family="SMALL + MEDIUM">
+            <HourlyForecastPreview props={getHourlyForecastProps(weather, theme)} />
+          </WidgetCard>
+          <WidgetCard
+            title="Weekly Weather"
+            description="A quiet look at the days ahead."
+            family="SMALL + MEDIUM">
+            <WeeklyWeatherPreview props={getWeeklyWeatherProps(weather, theme)} />
+          </WidgetCard>
+          <WidgetCard
+            title="Sun Times"
+            description="Sunrise, sunset, and golden-hour windows."
+            family="SMALL + MEDIUM">
+            <SunTimesPreview props={getSunTimesProps(weather, theme)} />
+          </WidgetCard>
+          <WidgetCard
+            title="Lock Screen Weather"
+            description="Current conditions in accessory sizes."
+            family="CIRCULAR + RECT + INLINE">
+            <LockWeatherPreview props={getLockWeatherProps(weather, theme)} />
+          </WidgetCard>
+        </ThemedView>
+      ) : null}
 
       <ThemedView style={styles.syncSection}>
         <Host matchContents>

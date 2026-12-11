@@ -25,6 +25,9 @@ export default function AppTabs() {
           <TabTrigger name="home" href="/" asChild>
             <TabButton>Widgets</TabButton>
           </TabTrigger>
+          <TabTrigger name="weather" href="/weather" asChild>
+            <TabButton>Weather</TabButton>
+          </TabTrigger>
           <TabTrigger name="explore" href="/explore" asChild>
             <TabButton>Guide</TabButton>
           </TabTrigger>

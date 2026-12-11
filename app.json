@@ -4,14 +4,15 @@
     "slug": "widgetem",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
+    "icon": "./assets/images/void-app-icon-final.png",
     "scheme": "widgetem",
     "userInterfaceStyle": "automatic",
     "ios": {
       "bundleIdentifier": "com.mikhhakimisteam.widgetem",
-      "icon": "./assets/expo.icon",
+      "icon": "./assets/images/void-app-icon-final.png",
       "infoPlist": {
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSLocationWhenInUseUsageDescription": "Allow Widgetem to use your location for local weather and sun times."
       }
     },
     "android": {
@@ -35,6 +36,16 @@
           "backgroundColor": "#208AEF",
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76
+        }
+      ],
+      [
+        "expo-font",
+        {
+          "fonts": [
+            "./assets/fonts/SpaceGrotesk-Regular.ttf",
+            "./assets/fonts/SpaceGrotesk-Bold.ttf",
+            "./assets/fonts/ndot-47-inspired-by-nothing.otf"
+          ]
         }
       ],
       [
@@ -144,6 +155,72 @@
                   "systemMedium"
                 ],
                 "initialLayout": "src/widgets/month-progress.ios.tsx"
+              },
+              "android": null
+            },
+            {
+              "name": "CurrentWeather",
+              "displayName": "Current Weather",
+              "description": "Live conditions and feels-like temperature",
+              "ios": {
+                "supportedFamilies": [
+                  "systemSmall",
+                  "systemMedium"
+                ],
+                "initialLayout": "src/widgets/current-weather.ios.tsx"
+              },
+              "android": null
+            },
+            {
+              "name": "HourlyForecast",
+              "displayName": "Hourly Forecast",
+              "description": "Weather and rain chance for the next hours",
+              "ios": {
+                "supportedFamilies": [
+                  "systemSmall",
+                  "systemMedium"
+                ],
+                "initialLayout": "src/widgets/hourly-forecast.ios.tsx"
+              },
+              "android": null
+            },
+            {
+              "name": "WeeklyWeather",
+              "displayName": "Weekly Weather",
+              "description": "A quiet look at the week ahead",
+              "ios": {
+                "supportedFamilies": [
+                  "systemSmall",
+                  "systemMedium"
+                ],
+                "initialLayout": "src/widgets/weekly-weather.ios.tsx"
+              },
+              "android": null
+            },
+            {
+              "name": "SunTimes",
+              "displayName": "Sun Times",
+              "description": "Sunrise, sunset, and golden hours",
+              "ios": {
+                "supportedFamilies": [
+                  "systemSmall",
+                  "systemMedium"
+                ],
+                "initialLayout": "src/widgets/sun-times.ios.tsx"
+              },
+              "android": null
+            },
+            {
+              "name": "LockWeather",
+              "displayName": "Lock Screen Weather",
+              "description": "Current conditions on your Lock Screen",
+              "ios": {
+                "supportedFamilies": [
+                  "accessoryCircular",
+                  "accessoryRectangular",
+                  "accessoryInline"
+                ],
+                "initialLayout": "src/widgets/lock-weather.ios.tsx"
               },
               "android": null
             }

@@ -1,5 +1,13 @@
 import { expect, test } from '@playwright/test';
 
+import { WEATHER_RESPONSE } from './weather-fixture';
+
+test.beforeEach(async ({ page }) => {
+  await page.route('**/v1/forecast**', async (route) => {
+    await route.fulfill({ json: WEATHER_RESPONSE });
+  });
+});
+
 const themes = [
   { id: 'terminal', name: 'Terminal', color: 'rgb(163, 230, 53)' },
   { id: 'paper', name: 'Paper', color: 'rgb(220, 38, 38)' },
@@ -77,6 +85,25 @@ test('guide renders its setup and free information', async ({ page }, testInfo) 
   await page.screenshot({
     path: testInfo.outputPath('guide-free.png'),
     fullPage: false,
+  });
+});
+
+test('weather screen renders current, hourly, weekly, and sun-time forecasts', async ({
+  page,
+}, testInfo) => {
+  await page.goto('/weather', { waitUntil: 'networkidle' });
+
+  await expect(page.getByText('Weather, without the noise.')).toBeVisible();
+  await expect(page.getByText('28°', { exact: true }).first()).toBeVisible();
+  await expect(page.getByText('Partly cloudy', { exact: true })).toBeVisible();
+  await expect(page.getByText(/NEXT HOURS/)).toBeVisible();
+  await expect(page.getByText(/THIS WEEK/)).toBeVisible();
+  await expect(page.getByText(/SUN TIMES/)).toBeVisible();
+  await expect(page.getByText(/GOLDEN 8:04 AM · 6:02 PM/)).toBeVisible();
+
+  await page.screenshot({
+    path: testInfo.outputPath('weather.png'),
+    fullPage: true,
   });
 });
 

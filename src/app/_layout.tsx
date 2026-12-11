@@ -1,18 +1,32 @@
+import { useFonts } from 'expo-font';
 import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useColorScheme } from 'react-native';
 
 import { AnimatedSplashOverlay } from '@/components/animated-icon';
 import AppTabs from '@/components/app-tabs';
+import { WeatherProvider } from '@/hooks/use-weather';
 
 SplashScreen.preventAutoHideAsync();
 
 export default function TabLayout() {
   const colorScheme = useColorScheme();
+  const [fontsLoaded] = useFonts({
+    SpaceGrotesk: require('@/assets/fonts/SpaceGrotesk-Regular.ttf'),
+    SpaceGroteskBold: require('@/assets/fonts/SpaceGrotesk-Bold.ttf'),
+    Ndot47: require('@/assets/fonts/ndot-47-inspired-by-nothing.otf'),
+  });
+
+  if (!fontsLoaded) {
+    return <AnimatedSplashOverlay />;
+  }
+
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
+      <WeatherProvider>
+        <AnimatedSplashOverlay />
+        <AppTabs />
+      </WeatherProvider>
     </ThemeProvider>
   );
 }

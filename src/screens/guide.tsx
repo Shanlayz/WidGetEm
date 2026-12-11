@@ -46,7 +46,7 @@ export function GuideScreen() {
           Long-press an empty part of your Home Screen, tap Edit, then tap the + button.
         </Step>
         <Step number="3" title="Choose your widget">
-          Search for Widgetem and choose any of the eight included widgets and their available sizes.
+          Search for Widgetem and choose any of the 13 included widgets and their available sizes.
         </Step>
         <Step number="4" title="Make it match">
           Pick a theme in the app and tap Sync widgets. Your selection is saved for the next launch.
