@@ -98,6 +98,10 @@ test('weather screen renders current, hourly, weekly, and sun-time forecasts', a
   await page.goto('/weather', { waitUntil: 'networkidle' });
 
   await expect(page.getByText('Weather, without the noise.')).toBeVisible();
+  await expect(page.getByText('Weather', { exact: true })).toHaveCSS(
+    'color',
+    'rgb(255, 59, 48)',
+  );
   await expect(page.getByText('28°', { exact: true }).first()).toBeVisible();
   await expect(page.getByText('Partly cloudy', { exact: true })).toBeVisible();
   await expect(page.getByText(/NEXT HOURS/)).toBeVisible();

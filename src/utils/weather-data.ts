@@ -127,7 +127,12 @@ export function getWeeklyWeatherProps(
   return {
     locationName: weather.locationName,
     days: weather.daily.slice(0, 5).map((day) => ({
-      weekday: new Date(day.date).toLocaleDateString('en-US', { weekday: 'short' }).toUpperCase(),
+      weekday: (() => {
+        const [year, month, date] = day.date.split('-').map(Number);
+        return new Date(year, month - 1, date)
+          .toLocaleDateString('en-US', { weekday: 'short' })
+          .toUpperCase();
+      })(),
       high: Math.round(day.high),
       low: Math.round(day.low),
       conditionIcon: getWeatherCondition(day.weatherCode).icon,

@@ -11,6 +11,7 @@ import type { ComponentProps } from 'react';
 import { Pressable, useColorScheme, View, StyleSheet } from 'react-native';
 
 import { Colors, MaxContentWidth, Spacing } from '@/constants/theme';
+import { useWidgetPreferences } from '@/hooks/use-widget-preferences';
 
 import { ExternalLink } from './external-link';
 import { ThemedText } from './themed-text';
@@ -40,12 +41,13 @@ export default function AppTabs() {
 type TabButtonProps = Omit<TabTriggerSlotProps, 'ref'> & Pick<ComponentProps<typeof Pressable>, 'ref'>;
 
 export function TabButton({ children, isFocused, ...props }: TabButtonProps) {
+  const { theme } = useWidgetPreferences();
   return (
     <Pressable {...props} style={({ pressed }) => pressed && styles.pressed}>
       <ThemedView
         type={isFocused ? 'backgroundSelected' : 'backgroundElement'}
         style={styles.tabButtonView}>
-        <ThemedText type="small" themeColor={isFocused ? 'text' : 'textSecondary'}>
+        <ThemedText type="small" style={{ color: isFocused ? theme.accent : theme.secondary }}>
           {children}
         </ThemedText>
       </ThemedView>
