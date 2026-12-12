@@ -14,6 +14,9 @@ const PATTERNS: Record<string, string[]> = {
   '8': ['111', '101', '111', '101', '111'],
   '9': ['111', '101', '111', '001', '111'],
   ':': ['0', '1', '0', '1', '0'],
+  a: ['000', '010', '101', '111', '101'],
+  m: ['000', '110', '111', '111', '101'],
+  p: ['000', '110', '101', '110', '100'],
 };
 
 function Dot({ active, accent, muted }: { active: boolean; accent: string; muted: string }) {
@@ -43,18 +46,40 @@ function Digit({ char, accent, muted }: { char: string; accent: string; muted: s
   );
 }
 
+function DateCard({
+  value,
+  label,
+  props,
+}: {
+  value: number;
+  label: string;
+  props: DotClockWidgetProps;
+}) {
+  return (
+    <View style={styles.dateGroup}>
+      <View style={[styles.dateCard, { backgroundColor: props.muted }]}>
+        <Text style={[styles.dateValue, { color: props.foreground }]}>{value}</Text>
+      </View>
+      <Text style={[styles.dateLabel, { color: props.secondary }]}>{label}</Text>
+    </View>
+  );
+}
+
 export function DotClockPreview({ props }: { props: DotClockWidgetProps }) {
-  const characters = `${props.hours}:${props.minutes}`.split('');
+  const characters = `${props.hours}:${props.minutes}${props.period}`.split('');
 
   return (
     <View style={[styles.container, { backgroundColor: props.background }]}>
-      <Text style={[styles.eyebrow, { color: props.secondary }]}>LOCAL TIME</Text>
+      <Text style={[styles.eyebrow, { color: props.foreground }]}>{props.weekday}</Text>
       <View style={styles.timeRow}>
         {characters.map((char, index) => (
           <Digit key={`${char}-${index}`} char={char} accent={props.accent} muted={props.muted} />
         ))}
       </View>
-      <Text style={[styles.day, { color: props.foreground }]}>{props.dayLabel}</Text>
+      <View style={styles.dateRow}>
+        <DateCard value={props.date} label="DATE" props={props} />
+        <DateCard value={props.month} label="MONTH" props={props} />
+      </View>
     </View>
   );
 }
@@ -89,8 +114,28 @@ const styles = StyleSheet.create({
     height: 5,
     borderRadius: 3,
   },
-  day: {
-    fontSize: 11,
+  dateRow: {
+    flexDirection: 'row',
+    gap: 16,
+  },
+  dateGroup: {
+    alignItems: 'center',
+    gap: 6,
+  },
+  dateCard: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: 72,
+    height: 48,
+    borderRadius: 12,
+  },
+  dateValue: {
+    fontFamily: 'monospace',
+    fontSize: 17,
+    fontWeight: '700',
+  },
+  dateLabel: {
+    fontSize: 8,
     fontWeight: '600',
     letterSpacing: 1,
   },

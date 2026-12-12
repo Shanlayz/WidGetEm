@@ -21,6 +21,11 @@ test('dot clock pads local time and uses the selected theme', () => {
   const props = getDotClockProps(new Date(2026, 11, 11, 9, 5), theme);
   assert.equal(props.hours, '09');
   assert.equal(props.minutes, '05');
+  assert.equal(props.period, 'am');
+  assert.equal(props.weekday, 'FRIDAY');
+  assert.equal(props.date, 11);
+  assert.equal(props.month, 12);
+  assert.equal(props.dateLabel, 'FRI 11.12');
   assert.equal(props.dayLabel, 'FRI, DEC 11');
   assert.equal(props.accent, theme.accent);
 });
@@ -58,6 +63,10 @@ test('new clock widgets format Morse, minimal time, and day progress', () => {
   const minimal = getMinimalDateTimeProps(date, theme);
   const dayloader = getDayloaderProps(date, theme);
 
+  assert.equal(morse.hours, '09');
+  assert.equal(morse.minutes, '41');
+  assert.equal(morse.period, 'am');
+  assert.equal(morse.dateLabel, 'FRI 11.12');
   assert.equal(morse.morseHours, '----- ----.');
   assert.equal(morse.morseMinutes, '....- .----');
   assert.equal(minimal.hours, '09');

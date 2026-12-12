@@ -11,6 +11,7 @@ import {
   CurrentWeatherPreview,
   HourlyForecastPreview,
   LockWeatherPreview,
+  ModernWeatherCalendarPreview,
   SunTimesPreview,
   WeeklyWeatherPreview,
 } from '@/components/weather-previews';
@@ -37,6 +38,7 @@ import {
   getCurrentWeatherProps,
   getHourlyForecastProps,
   getLockWeatherProps,
+  getModernWeatherCalendarProps,
   getSunTimesProps,
   getWeeklyWeatherProps,
 } from '@/utils/weather-data';
@@ -206,6 +208,14 @@ export function HomeScreen() {
             description="Live conditions, feels-like temperature, and daily range."
             family="SMALL + MEDIUM">
             <CurrentWeatherPreview props={getCurrentWeatherProps(weather, theme)} />
+          </WidgetCard>
+          <WidgetCard
+            title="Modern Weather Calendar"
+            description="Current time, local weather, and this week in one card."
+            family="MEDIUM">
+            <ModernWeatherCalendarPreview
+              props={getModernWeatherCalendarProps(weather, theme, now)}
+            />
           </WidgetCard>
           <WidgetCard
             title="Hourly Forecast"

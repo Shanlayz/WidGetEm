@@ -39,6 +39,7 @@ test('gallery renders every widget, switches themes, persists, and reports previ
   await expect(page.getByText('Dayloader', { exact: true })).toBeVisible();
   await expect(page.getByText('Month Progress', { exact: true })).toBeVisible();
   await expect(page.getByText('Minimal Calendar', { exact: true })).toBeVisible();
+  await expect(page.getByText('Modern Weather Calendar', { exact: true })).toBeVisible();
   await expect(page.getByText('Lock Screen Clock', { exact: true })).toBeVisible();
   await expect(page.getByText('Lock Screen Year Progress', { exact: true })).toBeVisible();
   await expect(page.getByText('Lock Screen Calendar', { exact: true })).toBeVisible();

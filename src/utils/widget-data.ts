@@ -70,6 +70,11 @@ export const WIDGET_THEMES: WidgetTheme[] = [
 export type DotClockWidgetProps = {
   hours: string;
   minutes: string;
+  period: string;
+  weekday: string;
+  date: number;
+  month: number;
+  dateLabel: string;
   dayLabel: string;
   accent: string;
   background: string;
@@ -116,6 +121,11 @@ export function getDotClockProps(date: Date, theme: WidgetTheme): DotClockWidget
   return {
     hours: String(date.getHours()).padStart(2, '0'),
     minutes: String(date.getMinutes()).padStart(2, '0'),
+    period: date.getHours() >= 12 ? 'pm' : 'am',
+    weekday: date.toLocaleDateString('en-US', { weekday: 'long' }).toUpperCase(),
+    date: date.getDate(),
+    month: date.getMonth() + 1,
+    dateLabel: `${date.toLocaleDateString('en-US', { weekday: 'short' }).toUpperCase()} ${date.getDate()}.${date.getMonth() + 1}`,
     dayLabel: date
       .toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })
       .toUpperCase(),
@@ -181,8 +191,13 @@ export function getRetroCalendarProps(date: Date, theme: WidgetTheme): RetroCale
 }
 
 export type MorseClockWidgetProps = {
+  hours: string;
+  minutes: string;
   morseHours: string;
   morseMinutes: string;
+  period: string;
+  weekday: string;
+  dateLabel: string;
   dayLabel: string;
   accent: string;
   background: string;
@@ -257,8 +272,13 @@ function toMorse(value: number): string {
 
 export function getMorseClockProps(date: Date, theme: WidgetTheme): MorseClockWidgetProps {
   return {
+    hours: String(date.getHours()).padStart(2, '0'),
+    minutes: String(date.getMinutes()).padStart(2, '0'),
     morseHours: toMorse(date.getHours()),
     morseMinutes: toMorse(date.getMinutes()),
+    period: date.getHours() >= 12 ? 'pm' : 'am',
+    weekday: date.toLocaleDateString('en-US', { weekday: 'long' }).toUpperCase(),
+    dateLabel: `${date.toLocaleDateString('en-US', { weekday: 'short' }).toUpperCase()} ${date.getDate()}.${date.getMonth() + 1}`,
     dayLabel: date
       .toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })
       .toUpperCase(),

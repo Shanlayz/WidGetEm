@@ -515,6 +515,55 @@
               "android": null
             },
             {
+              "name": "ModernWeatherCalendar",
+              "displayName": "Modern Weather Calendar",
+              "description": "Current time, local weather, and this week",
+              "ios": {
+                "supportedFamilies": [
+                  "systemMedium"
+                ],
+                "configuration": {
+                  "title": "Widget theme",
+                  "description": "Choose an appearance",
+                  "parameters": {
+                    "theme": {
+                      "title": "Theme",
+                      "type": "enum",
+                      "default": "void",
+                      "values": [
+                        {
+                          "name": "Void",
+                          "value": "void"
+                        },
+                        {
+                          "name": "Terminal",
+                          "value": "terminal"
+                        },
+                        {
+                          "name": "Paper",
+                          "value": "paper"
+                        },
+                        {
+                          "name": "Cobalt",
+                          "value": "cobalt"
+                        },
+                        {
+                          "name": "Ember",
+                          "value": "ember"
+                        },
+                        {
+                          "name": "Mint",
+                          "value": "mint"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "initialLayout": "src/widgets/modern-weather-calendar.ios.tsx"
+              },
+              "android": null
+            },
+            {
               "name": "HourlyForecast",
               "displayName": "Hourly Forecast",
               "description": "Current weather and next 3 hours forecast",

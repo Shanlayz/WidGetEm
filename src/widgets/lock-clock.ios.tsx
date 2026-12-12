@@ -104,6 +104,11 @@ const LockClock = (
 export default createWidget('LockClock', LockClock, {
   hours: '09',
   minutes: '41',
+  period: 'am',
+  weekday: 'FRIDAY',
+  date: 11,
+  month: 12,
+  dateLabel: 'FRI 11.12',
   dayLabel: 'FRI, DEC 11',
   accent: '#FF3B30',
   background: '#000000',

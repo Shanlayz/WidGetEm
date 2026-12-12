@@ -5,6 +5,7 @@ import type {
   CurrentWeatherWidgetProps,
   HourlyForecastWidgetProps,
   LockWeatherWidgetProps,
+  ModernWeatherCalendarWidgetProps,
   SunTimesWidgetProps,
   WeeklyWeatherWidgetProps,
 } from '@/utils/weather-data';
@@ -23,6 +24,60 @@ export function CurrentWeatherPreview({ props }: { props: CurrentWeatherWidgetPr
       <Text style={[styles.detail, { color: props.secondary }]}>
         FEELS {props.apparentTemperature}° · H {props.high}° · L {props.low}°
       </Text>
+    </View>
+  );
+}
+
+export function ModernWeatherCalendarPreview({
+  props,
+}: {
+  props: ModernWeatherCalendarWidgetProps;
+}) {
+  return (
+    <View style={[styles.modernContainer, { backgroundColor: props.background }]}>
+      <View style={styles.modernTopRow}>
+        <View style={[styles.modernTimeCard, { backgroundColor: props.muted }]}>
+          <Text style={[styles.modernWeekday, { color: props.secondary }]}>{props.weekday}</Text>
+          <View style={styles.modernTimeRow}>
+            <Text style={[styles.modernTime, { color: props.foreground }]}>
+              {props.hours}:{props.minutes}
+            </Text>
+            <Text style={[styles.modernPeriod, { color: props.accent }]}>{props.period}</Text>
+          </View>
+          <Text style={[styles.modernCondition, { color: props.accent }]} numberOfLines={1}>
+            {props.conditionLabel.toUpperCase()}
+          </Text>
+        </View>
+        <View style={styles.modernWeatherCard}>
+          <WeatherGlyph icon={props.conditionIcon} color={props.accent} size={28} />
+          <Text style={styles.modernTemperature}>{props.temperature}°</Text>
+          <Text style={styles.modernRange}>
+            H {props.high}°  L {props.low}°
+          </Text>
+        </View>
+      </View>
+      <View style={styles.modernWeekRow}>
+        {props.days.map((day, index) => (
+          <View key={`${day.weekday}-${index}`} style={styles.modernDay}>
+            <Text style={[styles.modernDayName, { color: props.secondary }]}>{day.weekday}</Text>
+            <View style={[styles.modernDayCircle, day.today && { backgroundColor: props.accent }]}>
+              <Text
+                style={[
+                  styles.modernDayNumber,
+                  { color: day.today ? props.background : props.foreground },
+                ]}>
+                {day.day}
+              </Text>
+            </View>
+            <View
+              style={[
+                styles.modernDayUnderline,
+                { backgroundColor: props.accent, opacity: day.today ? 1 : 0 },
+              ]}
+            />
+          </View>
+        ))}
+      </View>
     </View>
   );
 }
@@ -188,6 +243,96 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: '600',
     fontVariant: ['tabular-nums'],
+  },
+  modernContainer: {
+    gap: 12,
+    minHeight: 210,
+    padding: 14,
+  },
+  modernTopRow: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: 12,
+  },
+  modernTimeCard: {
+    flex: 1,
+    gap: 8,
+    height: 108,
+    justifyContent: 'center',
+    borderRadius: 18,
+    padding: 14,
+  },
+  modernWeekday: {
+    fontSize: 9,
+    fontWeight: '700',
+    letterSpacing: 1,
+  },
+  modernTimeRow: {
+    alignItems: 'baseline',
+    flexDirection: 'row',
+    gap: 5,
+  },
+  modernTime: {
+    fontFamily: 'monospace',
+    fontSize: 28,
+    fontWeight: '700',
+    fontVariant: ['tabular-nums'],
+  },
+  modernPeriod: {
+    fontSize: 11,
+    fontWeight: '700',
+  },
+  modernCondition: {
+    fontSize: 8,
+    fontWeight: '700',
+  },
+  modernWeatherCard: {
+    alignItems: 'center',
+    backgroundColor: '#F4F4F5',
+    borderRadius: 18,
+    gap: 5,
+    height: 108,
+    justifyContent: 'center',
+    width: 108,
+  },
+  modernTemperature: {
+    color: '#18181B',
+    fontSize: 25,
+    fontWeight: '700',
+  },
+  modernRange: {
+    color: '#52525B',
+    fontSize: 8,
+    fontWeight: '600',
+  },
+  modernWeekRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  modernDay: {
+    alignItems: 'center',
+    flex: 1,
+    gap: 5,
+  },
+  modernDayName: {
+    fontSize: 8,
+    fontWeight: '600',
+  },
+  modernDayCircle: {
+    alignItems: 'center',
+    borderRadius: 15,
+    height: 29,
+    justifyContent: 'center',
+    width: 29,
+  },
+  modernDayNumber: {
+    fontSize: 11,
+    fontWeight: '600',
+  },
+  modernDayUnderline: {
+    borderRadius: 1,
+    height: 2,
+    width: 22,
   },
   lockContainer: {
     alignItems: 'center',

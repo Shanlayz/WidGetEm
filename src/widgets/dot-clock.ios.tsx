@@ -1,4 +1,4 @@
-import { Circle, HStack, Text, VStack } from '@expo/ui/swift-ui';
+import { Circle, HStack, RoundedRectangle, Text, VStack, ZStack } from '@expo/ui/swift-ui';
 import {
   containerBackground,
   font,
@@ -80,9 +80,15 @@ const DotClock = (
     '8': ['111', '101', '111', '101', '111'],
     '9': ['111', '101', '111', '001', '111'],
     ':': ['0', '1', '0', '1', '0'],
+  a: ['000', '010', '101', '111', '101'],
+  m: ['000', '110', '111', '111', '101'],
+  p: ['000', '110', '101', '110', '100'],
   };
-  const dotSize = environment.widgetFamily === 'systemMedium' ? 6 : 4;
-  const characters = `${props.hours}:${props.minutes}`.split('');
+  const isMedium = environment.widgetFamily === 'systemMedium';
+  const dotSize = isMedium ? 6 : 3;
+  const cardWidth = isMedium ? 72 : 56;
+  const cardHeight = isMedium ? 48 : 38;
+  const characters = `${props.hours}:${props.minutes}${props.period}`.split('');
 
   const renderDot = (active: boolean, key: string) => (
     <Circle
@@ -112,18 +118,33 @@ const DotClock = (
     );
   };
 
+  const renderDateCard = (value: number, label: string) => (
+    <VStack spacing={6} alignment="center">
+      <ZStack modifiers={[frame({ width: cardWidth, height: cardHeight })]}>
+        <RoundedRectangle cornerRadius={12} modifiers={[foregroundStyle(props.muted)]} />
+        <Text modifiers={[font({ design: 'monospaced', size: 17, weight: 'bold' }), foregroundStyle(props.foreground)]}>
+          {value}
+        </Text>
+      </ZStack>
+      <Text modifiers={[font({ design: 'monospaced', size: 8, weight: 'semibold' }), foregroundStyle(props.secondary)]}>
+        {label}
+      </Text>
+    </VStack>
+  );
+
   return (
     <VStack
       alignment="center"
-      spacing={10}
+      spacing={16}
       modifiers={[containerBackground(props.background, 'widget'), padding({ all: 12 })]}>
-      <Text modifiers={[font({ design: 'monospaced', size: 8, weight: 'semibold' }), foregroundStyle(props.secondary)]}>
-        LOCAL TIME
+      <Text modifiers={[font({ design: 'monospaced', size: 11, weight: 'bold' }), foregroundStyle(props.foreground)]}>
+        {props.weekday}
       </Text>
       <HStack spacing={6}>{characters.map(renderCharacter)}</HStack>
-      <Text modifiers={[font({ design: 'monospaced', size: 10, weight: 'semibold' }), foregroundStyle(props.foreground)]}>
-        {props.dayLabel}
-      </Text>
+      <HStack spacing={16}>
+        {renderDateCard(props.date, 'DATE')}
+        {renderDateCard(props.month, 'MONTH')}
+      </HStack>
     </VStack>
   );
 };
@@ -131,6 +152,11 @@ const DotClock = (
 export default createWidget('DotClock', DotClock, {
   hours: '09',
   minutes: '41',
+  period: 'am',
+  weekday: 'FRIDAY',
+  date: 11,
+  month: 12,
+  dateLabel: 'FRI 11.12',
   dayLabel: 'FRI, DEC 11',
   accent: '#A3E635',
   background: '#090B10',

@@ -16,6 +16,28 @@ export type CurrentWeatherWidgetProps = {
   secondary: string;
 };
 
+export type ModernWeatherCalendarWidgetProps = {
+  hours: string;
+  minutes: string;
+  period: string;
+  weekday: string;
+  temperature: number;
+  high: number;
+  low: number;
+  conditionLabel: string;
+  conditionIcon: WeatherIcon;
+  days: {
+    weekday: string;
+    day: number;
+    today: boolean;
+  }[];
+  accent: string;
+  background: string;
+  foreground: string;
+  muted: string;
+  secondary: string;
+};
+
 export type HourlyForecastWidgetProps = {
   locationName: string;
   hours: {
@@ -100,6 +122,38 @@ export function getCurrentWeatherProps(
     low: Math.round(weather.low),
     conditionLabel: condition.label,
     conditionIcon: condition.icon,
+    ...themeProps(theme),
+  };
+}
+
+export function getModernWeatherCalendarProps(
+  weather: WeatherData,
+  theme: WidgetTheme,
+  date = new Date(),
+): ModernWeatherCalendarWidgetProps {
+  const condition = getWeatherCondition(weather.weatherCode);
+  const weekStart = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  weekStart.setDate(weekStart.getDate() - ((weekStart.getDay() + 6) % 7));
+
+  return {
+    hours: String(date.getHours()).padStart(2, '0'),
+    minutes: String(date.getMinutes()).padStart(2, '0'),
+    period: date.getHours() >= 12 ? 'pm' : 'am',
+    weekday: date.toLocaleDateString('en-US', { weekday: 'long' }).toUpperCase(),
+    temperature: Math.round(weather.temperature),
+    high: Math.round(weather.high),
+    low: Math.round(weather.low),
+    conditionLabel: condition.label,
+    conditionIcon: condition.icon,
+    days: Array.from({ length: 7 }, (_, index) => {
+      const day = new Date(weekStart);
+      day.setDate(weekStart.getDate() + index);
+      return {
+        weekday: day.toLocaleDateString('en-US', { weekday: 'short' }).toUpperCase(),
+        day: day.getDate(),
+        today: day.toDateString() === date.toDateString(),
+      };
+    }),
     ...themeProps(theme),
   };
 }

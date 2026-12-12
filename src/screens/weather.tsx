@@ -7,6 +7,7 @@ import { ThemedView } from '@/components/themed-view';
 import {
   CurrentWeatherPreview,
   HourlyForecastPreview,
+  ModernWeatherCalendarPreview,
   SunTimesPreview,
   WeeklyWeatherPreview,
 } from '@/components/weather-previews';
@@ -17,6 +18,7 @@ import { useWidgetPreferences } from '@/hooks/use-widget-preferences';
 import {
   getCurrentWeatherProps,
   getHourlyForecastProps,
+  getModernWeatherCalendarProps,
   getSunTimesProps,
   getWeeklyWeatherProps,
 } from '@/utils/weather-data';
@@ -76,6 +78,7 @@ export function WeatherScreen() {
       {weather && status === 'success' ? (
         <ThemedView style={styles.section}>
           <CurrentWeatherPreview props={getCurrentWeatherProps(weather, theme)} />
+          <ModernWeatherCalendarPreview props={getModernWeatherCalendarProps(weather, theme)} />
           <HourlyForecastPreview props={getHourlyForecastProps(weather, theme)} />
           <WeeklyWeatherPreview props={getWeeklyWeatherProps(weather, theme)} />
           <SunTimesPreview props={getSunTimesProps(weather, theme)} />

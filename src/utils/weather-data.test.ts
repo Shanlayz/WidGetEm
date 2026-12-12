@@ -8,6 +8,7 @@ import { getWidgetTheme } from '@/utils/widget-data';
 import {
   getCurrentWeatherProps,
   getHourlyForecastProps,
+  getModernWeatherCalendarProps,
   getSunTimesProps,
   getWeeklyWeatherProps,
 } from '@/utils/weather-data';
@@ -63,6 +64,22 @@ test('current weather props round values and preserve the selected theme', () =>
   assert.equal(props.low, 24);
   assert.equal(props.conditionIcon, 'cloud.fill');
   assert.equal(props.accent, theme.accent);
+});
+
+test('modern weather calendar combines live weather and the current week', () => {
+  const props = getModernWeatherCalendarProps(weather, theme, new Date(2026, 11, 11, 9, 5));
+
+  assert.equal(props.hours, '09');
+  assert.equal(props.minutes, '05');
+  assert.equal(props.period, 'am');
+  assert.equal(props.weekday, 'FRIDAY');
+  assert.equal(props.temperature, 28);
+  assert.equal(props.days.length, 7);
+  assert.equal(props.days[0].weekday, 'MON');
+  assert.equal(props.days[0].day, 7);
+  assert.equal(props.days[4].day, 11);
+  assert.equal(props.days[4].today, true);
+  assert.equal(props.days.filter((day) => day.today).length, 1);
 });
 
 test('hourly and weekly props use forecast values', () => {
