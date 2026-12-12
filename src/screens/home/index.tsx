@@ -1,4 +1,4 @@
-import { Button, Host } from '@expo/ui';
+import { ThemedButton } from '@/components/themed-button';
 import { useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
@@ -13,6 +13,11 @@ import {
   WeeklyWeatherPreview,
 } from '@/components/weather-previews';
 import { DayloaderPreview } from '@/components/widget-previews/dayloader-preview';
+import {
+  LockCalendarPreview,
+  LockClockPreview,
+  LockYearProgressPreview,
+} from '@/components/widget-previews/lock-previews';
 import { DotClockPreview } from '@/components/widget-previews/dot-clock-preview';
 import { MinimalCalendarPreview } from '@/components/widget-previews/minimal-calendar-preview';
 import { MinimalDateTimePreview } from '@/components/widget-previews/minimal-date-time-preview';
@@ -24,7 +29,8 @@ import { Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { useWeather } from '@/hooks/use-weather';
 import { useWidgetPreferences } from '@/hooks/use-widget-preferences';
-import { syncWidgets } from '@/services/widget-updater';
+import { getLastWeatherSyncError, syncWeatherWidgets } from '@/services/weather-updater';
+import { getLastWidgetSyncError, syncWidgets } from '@/services/widget-updater';
 import {
   getCurrentWeatherProps,
   getHourlyForecastProps,
@@ -69,12 +75,21 @@ export function HomeScreen() {
   const handleSync = async () => {
     const current = new Date();
     setNow(current);
-    const result = await syncWidgets(current, theme);
+    const [coreResult, weatherResult] = await Promise.all([
+      syncWidgets(current, theme),
+      weather ? syncWeatherWidgets(weather, theme) : Promise.resolve('unavailable'),
+    ]);
+    const error =
+      coreResult === 'error'
+        ? getLastWidgetSyncError()
+        : weatherResult === 'error'
+          ? getLastWeatherSyncError()
+          : '';
     setSyncMessage(
-      result === 'updated'
-        ? 'Widgets updated on iOS.'
-        : result === 'error'
-          ? 'Widget sync failed. Reopen the app and try again.'
+      error
+        ? `Widget sync failed: ${error}`
+        : coreResult === 'updated' || weatherResult === 'updated'
+          ? 'Widgets updated on iOS.'
           : 'Live previews are ready. Native sync requires an iOS build.',
     );
   };
@@ -216,10 +231,30 @@ export function HomeScreen() {
         </ThemedView>
       ) : null}
 
+      <ThemedView style={styles.section}>
+        <ThemedText style={styles.sectionTitle}>Lock Screen collection</ThemedText>
+        <WidgetCard
+          title="Lock Screen Clock"
+          description="Time and date in accessory sizes."
+          family="CIRCULAR + RECT + INLINE">
+          <LockClockPreview props={getDotClockProps(now, theme)} />
+        </WidgetCard>
+        <WidgetCard
+          title="Lock Screen Year Progress"
+          description="Your year as a percentage, right on your Lock Screen."
+          family="CIRCULAR + RECT + INLINE">
+          <LockYearProgressPreview props={getYearProgressProps(now, theme)} />
+        </WidgetCard>
+        <WidgetCard
+          title="Lock Screen Calendar"
+          description="Today and this month without unlocking."
+          family="CIRCULAR + RECT + INLINE">
+          <LockCalendarPreview props={getRetroCalendarProps(now, theme)} />
+        </WidgetCard>
+      </ThemedView>
+
       <ThemedView style={styles.syncSection}>
-        <Host matchContents>
-          <Button label="Sync widgets" onPress={handleSync} />
-        </Host>
+        <ThemedButton label="Sync widgets" onPress={handleSync} />
         {syncMessage ? (
           <ThemedText themeColor="textSecondary" type="small" style={styles.syncMessage}>
             {syncMessage}

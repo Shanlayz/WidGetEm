@@ -12,6 +12,12 @@ import {
   type WidgetTheme,
 } from '@/utils/widget-data';
 
+let lastError = '';
+
+export function getLastWidgetSyncError(): string {
+  return lastError;
+}
+
 export async function syncWidgets(
   date: Date,
   theme: WidgetTheme,
@@ -30,6 +36,9 @@ export async function syncWidgets(
       { default: Dayloader },
       { default: MinimalCalendar },
       { default: MonthProgress },
+      { default: LockClock },
+      { default: LockYearProgress },
+      { default: LockCalendar },
     ] = await Promise.all([
       import('@/widgets/dot-clock.ios'),
       import('@/widgets/retro-calendar.ios'),
@@ -39,6 +48,9 @@ export async function syncWidgets(
       import('@/widgets/dayloader.ios'),
       import('@/widgets/minimal-calendar.ios'),
       import('@/widgets/month-progress.ios'),
+      import('@/widgets/lock-clock.ios'),
+      import('@/widgets/lock-year-progress.ios'),
+      import('@/widgets/lock-calendar.ios'),
     ]);
     const clockStart = new Date(date);
     clockStart.setSeconds(0, 0);
@@ -109,8 +121,42 @@ export async function syncWidgets(
       })),
     );
 
+    LockClock.updateTimeline(
+      minuteDates.map((entryDate) => ({
+        date: entryDate,
+        props: getDotClockProps(entryDate, theme),
+      })),
+    );
+
+    LockYearProgress.updateTimeline(
+      dailyDates.map((entryDate) => ({
+        date: entryDate,
+        props: getYearProgressProps(entryDate, theme),
+      })),
+    );
+
+    LockCalendar.updateTimeline(
+      dailyDates.map((entryDate) => ({
+        date: entryDate,
+        props: getRetroCalendarProps(entryDate, theme),
+      })),
+    );
+
+    DotClock.reload();
+    RetroCalendar.reload();
+    YearProgress.reload();
+    MorseClock.reload();
+    MinimalDateTime.reload();
+    Dayloader.reload();
+    MinimalCalendar.reload();
+    MonthProgress.reload();
+    LockClock.reload();
+    LockYearProgress.reload();
+    LockCalendar.reload();
+    lastError = '';
     return 'updated';
   } catch (error) {
+    lastError = error instanceof Error ? error.message : String(error);
     console.warn('Unable to update Widgetem widgets', error);
     return 'error';
   }

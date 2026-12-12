@@ -223,6 +223,48 @@
                 "initialLayout": "src/widgets/lock-weather.ios.tsx"
               },
               "android": null
+            },
+            {
+              "name": "LockClock",
+              "displayName": "Lock Screen Clock",
+              "description": "Time and date on your Lock Screen",
+              "ios": {
+                "supportedFamilies": [
+                  "accessoryCircular",
+                  "accessoryRectangular",
+                  "accessoryInline"
+                ],
+                "initialLayout": "src/widgets/lock-clock.ios.tsx"
+              },
+              "android": null
+            },
+            {
+              "name": "LockYearProgress",
+              "displayName": "Lock Screen Year Progress",
+              "description": "Your year as a percentage on your Lock Screen",
+              "ios": {
+                "supportedFamilies": [
+                  "accessoryCircular",
+                  "accessoryRectangular",
+                  "accessoryInline"
+                ],
+                "initialLayout": "src/widgets/lock-year-progress.ios.tsx"
+              },
+              "android": null
+            },
+            {
+              "name": "LockCalendar",
+              "displayName": "Lock Screen Calendar",
+              "description": "Today and this month on your Lock Screen",
+              "ios": {
+                "supportedFamilies": [
+                  "accessoryCircular",
+                  "accessoryRectangular",
+                  "accessoryInline"
+                ],
+                "initialLayout": "src/widgets/lock-calendar.ios.tsx"
+              },
+              "android": null
             }
           ]
         }

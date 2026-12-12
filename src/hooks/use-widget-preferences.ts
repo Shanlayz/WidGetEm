@@ -6,7 +6,7 @@ import { getWidgetTheme, WIDGET_THEMES, type WidgetThemeId } from '@/utils/widge
 const STORAGE_KEY = 'widgetem.theme.v1';
 
 export function useWidgetPreferences() {
-  const [themeId, setThemeId] = useState<WidgetThemeId>('terminal');
+  const [themeId, setThemeId] = useState<WidgetThemeId>('void');
   const [ready, setReady] = useState(false);
 
   useEffect(() => {

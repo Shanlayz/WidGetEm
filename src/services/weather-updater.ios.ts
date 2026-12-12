@@ -10,6 +10,12 @@ import {
   getWeeklyWeatherProps,
 } from '@/utils/weather-data';
 
+let lastError = '';
+
+export function getLastWeatherSyncError(): string {
+  return lastError;
+}
+
 export async function syncWeatherWidgets(
   weather: WeatherData,
   theme: WidgetTheme,
@@ -39,8 +45,15 @@ export async function syncWeatherWidgets(
     SunTimes.updateSnapshot(getSunTimesProps(weather, theme));
     LockWeather.updateSnapshot(getLockWeatherProps(weather, theme));
 
+    CurrentWeather.reload();
+    HourlyForecast.reload();
+    WeeklyWeather.reload();
+    SunTimes.reload();
+    LockWeather.reload();
+    lastError = '';
     return 'updated';
   } catch (error) {
+    lastError = error instanceof Error ? error.message : String(error);
     console.warn('Unable to update weather widgets', error);
     return 'error';
   }

@@ -9,6 +9,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 const themes = [
+  { id: 'void', name: 'Void', color: 'rgb(255, 59, 48)' },
   { id: 'terminal', name: 'Terminal', color: 'rgb(163, 230, 53)' },
   { id: 'paper', name: 'Paper', color: 'rgb(220, 38, 38)' },
   { id: 'cobalt', name: 'Cobalt', color: 'rgb(96, 165, 250)' },
@@ -38,6 +39,9 @@ test('gallery renders every widget, switches themes, persists, and reports previ
   await expect(page.getByText('Dayloader', { exact: true })).toBeVisible();
   await expect(page.getByText('Month Progress', { exact: true })).toBeVisible();
   await expect(page.getByText('Minimal Calendar', { exact: true })).toBeVisible();
+  await expect(page.getByText('Lock Screen Clock', { exact: true })).toBeVisible();
+  await expect(page.getByText('Lock Screen Year Progress', { exact: true })).toBeVisible();
+  await expect(page.getByText('Lock Screen Calendar', { exact: true })).toBeVisible();
 
   for (const theme of themes) {
     const button = page.getByRole('button', {
@@ -100,6 +104,10 @@ test('weather screen renders current, hourly, weekly, and sun-time forecasts', a
   await expect(page.getByText(/THIS WEEK/)).toBeVisible();
   await expect(page.getByText(/SUN TIMES/)).toBeVisible();
   await expect(page.getByText(/GOLDEN 8:04 AM · 6:02 PM/)).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Refresh weather', exact: true })).toHaveCSS(
+    'background-color',
+    'rgb(255, 59, 48)',
+  );
 
   await page.screenshot({
     path: testInfo.outputPath('weather.png'),

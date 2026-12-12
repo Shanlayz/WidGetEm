@@ -1,4 +1,4 @@
-export type WidgetThemeId = 'terminal' | 'paper' | 'cobalt' | 'ember' | 'mint';
+export type WidgetThemeId = 'void' | 'terminal' | 'paper' | 'cobalt' | 'ember' | 'mint';
 
 export type WidgetTheme = {
   id: WidgetThemeId;
@@ -11,6 +11,15 @@ export type WidgetTheme = {
 };
 
 export const WIDGET_THEMES: WidgetTheme[] = [
+  {
+    id: 'void',
+    name: 'Void',
+    accent: '#FF3B30',
+    background: '#000000',
+    foreground: '#F5F5F5',
+    muted: '#2C2C2E',
+    secondary: '#A1A1AA',
+  },
   {
     id: 'terminal',
     name: 'Terminal',

@@ -88,6 +88,6 @@ test('month progress uses the current month length', () => {
   assert.equal(last.percent, 100);
 });
 
-test('unknown theme names fall back to Terminal', () => {
-  assert.equal(getWidgetTheme('missing').id, 'terminal');
+test('unknown theme names fall back to Void', () => {
+  assert.equal(getWidgetTheme('missing').id, 'void');
 });

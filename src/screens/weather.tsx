@@ -1,4 +1,4 @@
-import { Button, Host } from '@expo/ui';
+import { ThemedButton } from '@/components/themed-button';
 import { useEffect } from 'react';
 import { ScrollView, StyleSheet } from 'react-native';
 
@@ -57,12 +57,8 @@ export function WeatherScreen() {
           <ThemedText themeColor="textSecondary" type="small">
             Enable location for local weather, or continue with Kuala Lumpur.
           </ThemedText>
-          <Host matchContents>
-            <Button label="Use Kuala Lumpur" onPress={useFallback} />
-          </Host>
-          <Host matchContents>
-            <Button label="Try location again" onPress={refresh} variant="outlined" />
-          </Host>
+          <ThemedButton label="Use Kuala Lumpur" onPress={useFallback} />
+          <ThemedButton label="Try location again" onPress={refresh} variant="outlined" />
         </ThemedView>
       ) : null}
 
@@ -72,12 +68,8 @@ export function WeatherScreen() {
           <ThemedText themeColor="textSecondary" type="small" selectable>
             {errorMessage}
           </ThemedText>
-          <Host matchContents>
-            <Button label="Try again" onPress={refresh} />
-          </Host>
-          <Host matchContents>
-            <Button label="Use Kuala Lumpur" onPress={useFallback} variant="outlined" />
-          </Host>
+          <ThemedButton label="Try again" onPress={refresh} />
+          <ThemedButton label="Use Kuala Lumpur" onPress={useFallback} variant="outlined" />
         </ThemedView>
       ) : null}
 
@@ -88,9 +80,7 @@ export function WeatherScreen() {
           <WeeklyWeatherPreview props={getWeeklyWeatherProps(weather, theme)} />
           <SunTimesPreview props={getSunTimesProps(weather, theme)} />
           <ThemedView style={styles.refreshSection}>
-            <Host matchContents>
-              <Button label="Refresh weather" onPress={refresh} />
-            </Host>
+            <ThemedButton label="Refresh weather" onPress={refresh} />
             <ThemedText themeColor="textSecondary" type="small" style={styles.refreshText}>
               Updates also refresh your Home Screen weather widgets.
             </ThemedText>
