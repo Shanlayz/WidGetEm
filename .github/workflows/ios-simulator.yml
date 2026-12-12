@@ -1,0 +1,101 @@
+name: Test iOS widget sync
+
+on:
+  workflow_dispatch:
+
+jobs:
+  simulator-sync:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.23.4
+
+      - name: Install JavaScript dependencies
+        run: npm ci
+
+      - name: Generate native iOS project
+        run: npx expo prebuild --platform ios --no-install
+
+      - name: Install CocoaPods dependencies
+        working-directory: ios
+        run: pod install
+
+      - name: Select and boot an iPhone simulator
+        run: |
+          set -euo pipefail
+          DEVICE_ID=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; data=json.load(sys.stdin); print(next(device["udid"] for runtime,devices in data["devices"].items() if "iOS" in runtime for device in devices if device["isAvailable"] and device["name"].startswith("iPhone")))')
+          echo "DEVICE_ID=$DEVICE_ID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$DEVICE_ID" || true
+          xcrun simctl bootstatus "$DEVICE_ID" -b
+
+      - name: Build the simulator app
+        run: >
+          xcodebuild
+          -workspace ios/Widgetem.xcworkspace
+          -scheme Widgetem
+          -configuration Debug
+          -destination "platform=iOS Simulator,id=$DEVICE_ID"
+          -derivedDataPath build
+          CODE_SIGNING_ALLOWED=NO
+          CODE_SIGNING_REQUIRED=NO
+          CODE_SIGN_IDENTITY=""
+          DEVELOPMENT_TEAM=""
+
+      - name: Launch Widgetem and allow automatic sync
+        run: |
+          set -euo pipefail
+          xcrun simctl install "$DEVICE_ID" build/Build/Products/Debug-iphonesimulator/Widgetem.app
+          xcrun simctl launch "$DEVICE_ID" com.mikhhakimisteam.widgetem
+          sleep 45
+          xcrun simctl io "$DEVICE_ID" screenshot simulator.png
+
+      - name: Capture native logs
+        run: |
+          xcrun simctl spawn "$DEVICE_ID" log show --last 10m --style compact --predicate 'processImagePath CONTAINS "Widgetem"' > native.log || true
+
+      - name: Inspect shared widget storage
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import plistlib
+
+          device = os.environ['DEVICE_ID']
+          group = 'group.com.mikhhakimisteam.widgetem.VH2NSXU4HM'
+          root = os.path.expanduser(f'~/Library/Developer/CoreSimulator/Devices/{device}/data/Containers/Shared/AppGroup')
+          candidates = []
+          for current, directories, files in os.walk(root):
+              for name in files:
+                  if name == f'{group}.plist':
+                      candidates.append(os.path.join(current, name))
+          report = {'group': group, 'preference_files': candidates, 'timelines': {}}
+          for path in candidates:
+              with open(path, 'rb') as handle:
+                  preferences = plistlib.load(handle)
+              for name in ('DotClock', 'MorseClock', 'ModernWeatherCalendar'):
+                  key = f'__expo_widgets_{name}_timeline'
+                  value = preferences.get(key)
+                  report['timelines'][name] = {
+                      'entries': len(value) if isinstance(value, list) else 0,
+                      'first': value[0] if isinstance(value, list) and value else None,
+                  }
+          with open('widget-storage.json', 'w') as handle:
+              json.dump(report, handle, indent=2, default=str)
+          print(json.dumps(report, indent=2, default=str))
+          assert report['timelines']['DotClock']['entries'] == 1441, 'DotClock timeline did not reach shared storage'
+          assert report['timelines']['MorseClock']['entries'] == 1441, 'MorseClock timeline did not reach shared storage'
+          assert report['timelines']['ModernWeatherCalendar']['entries'] == 1441, 'ModernWeatherCalendar timeline did not reach shared storage'
+          PY
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: widget-simulator-evidence
+          path: |
+            simulator.png
+            native.log
+            widget-storage.json
+          retention-days: 14
