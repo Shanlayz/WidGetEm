@@ -96,12 +96,12 @@ const LockCalendar = (
       <ZStack>
         <Circle modifiers={[foregroundStyle(props.accent)]} />
         <Text
-          modifiers={[font({ size: 20, weight: 'bold' }), foregroundStyle(foregroundOnAccent)]}>
+          modifiers={[font({ design: 'monospaced', size: 20, weight: 'bold' }), foregroundStyle(foregroundOnAccent)]}>
           {today}
         </Text>
       </ZStack>
       {environment.widgetFamily === 'accessoryRectangular' ? (
-        <Text modifiers={[font({ size: 8, weight: 'semibold' }), foregroundStyle(props.secondary)]}>
+        <Text modifiers={[font({ design: 'monospaced', size: 8, weight: 'semibold' }), foregroundStyle(props.secondary)]}>
           {props.monthLabel}
         </Text>
       ) : null}

@@ -89,10 +89,10 @@ const LockYearProgress = (
       alignment="center"
       spacing={4}
       modifiers={[containerBackground(props.background, 'widget'), padding({ all: 8 })]}>
-      <Text modifiers={[font({ size: 24, weight: 'heavy' }), foregroundStyle(props.accent)]}>
+      <Text modifiers={[font({ design: 'monospaced', size: 24, weight: 'heavy' }), foregroundStyle(props.accent)]}>
         {props.percent}%
       </Text>
-      <Text modifiers={[font({ size: 8, weight: 'medium' }), foregroundStyle(props.secondary)]}>
+      <Text modifiers={[font({ design: 'monospaced', size: 8, weight: 'medium' }), foregroundStyle(props.secondary)]}>
         {environment.widgetFamily === 'accessoryRectangular'
           ? `${props.daysElapsed} OF ${props.daysTotal} DAYS`
           : props.year}

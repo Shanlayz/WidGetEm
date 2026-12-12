@@ -117,11 +117,11 @@ const DotClock = (
       alignment="center"
       spacing={10}
       modifiers={[containerBackground(props.background, 'widget'), padding({ all: 12 })]}>
-      <Text modifiers={[font({ size: 8, weight: 'semibold' }), foregroundStyle(props.secondary)]}>
+      <Text modifiers={[font({ design: 'monospaced', size: 8, weight: 'semibold' }), foregroundStyle(props.secondary)]}>
         LOCAL TIME
       </Text>
       <HStack spacing={6}>{characters.map(renderCharacter)}</HStack>
-      <Text modifiers={[font({ size: 10, weight: 'semibold' }), foregroundStyle(props.foreground)]}>
+      <Text modifiers={[font({ design: 'monospaced', size: 10, weight: 'semibold' }), foregroundStyle(props.foreground)]}>
         {props.dayLabel}
       </Text>
     </VStack>

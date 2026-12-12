@@ -77,7 +77,7 @@ const LockClock = (
         spacing={5}
         modifiers={[containerBackground(props.background, 'widget'), padding({ all: 4 })]}>
         <Image systemName="clock.fill" color={props.accent} />
-        <Text modifiers={[font({ size: 13, weight: 'semibold' }), foregroundStyle(props.foreground)]}>
+        <Text modifiers={[font({ design: 'monospaced', size: 13, weight: 'semibold' }), foregroundStyle(props.foreground)]}>
           {props.hours}:{props.minutes}
         </Text>
       </HStack>
@@ -89,11 +89,11 @@ const LockClock = (
       alignment="center"
       spacing={4}
       modifiers={[containerBackground(props.background, 'widget'), padding({ all: 8 })]}>
-      <Text modifiers={[font({ size: 24, weight: 'bold' }), foregroundStyle(props.accent)]}>
+      <Text modifiers={[font({ design: 'monospaced', size: 24, weight: 'bold' }), foregroundStyle(props.accent)]}>
         {props.hours}:{props.minutes}
       </Text>
       {environment.widgetFamily === 'accessoryRectangular' ? (
-        <Text modifiers={[font({ size: 8, weight: 'medium' }), foregroundStyle(props.secondary)]}>
+        <Text modifiers={[font({ design: 'monospaced', size: 8, weight: 'medium' }), foregroundStyle(props.secondary)]}>
           {props.dayLabel}
         </Text>
       ) : null}
