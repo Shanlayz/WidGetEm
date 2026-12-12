@@ -63,6 +63,43 @@
                   "systemSmall",
                   "systemMedium"
                 ],
+                "configuration": {
+                  "title": "Widget theme",
+                  "description": "Choose an appearance",
+                  "parameters": {
+                    "theme": {
+                      "title": "Theme",
+                      "type": "enum",
+                      "default": "void",
+                      "values": [
+                        {
+                          "name": "Void",
+                          "value": "void"
+                        },
+                        {
+                          "name": "Terminal",
+                          "value": "terminal"
+                        },
+                        {
+                          "name": "Paper",
+                          "value": "paper"
+                        },
+                        {
+                          "name": "Cobalt",
+                          "value": "cobalt"
+                        },
+                        {
+                          "name": "Ember",
+                          "value": "ember"
+                        },
+                        {
+                          "name": "Mint",
+                          "value": "mint"
+                        }
+                      ]
+                    }
+                  }
+                },
                 "initialLayout": "src/widgets/dot-clock.ios.tsx"
               },
               "android": null
@@ -76,6 +113,43 @@
                   "systemSmall",
                   "systemMedium"
                 ],
+                "configuration": {
+                  "title": "Widget theme",
+                  "description": "Choose an appearance",
+                  "parameters": {
+                    "theme": {
+                      "title": "Theme",
+                      "type": "enum",
+                      "default": "void",
+                      "values": [
+                        {
+                          "name": "Void",
+                          "value": "void"
+                        },
+                        {
+                          "name": "Terminal",
+                          "value": "terminal"
+                        },
+                        {
+                          "name": "Paper",
+                          "value": "paper"
+                        },
+                        {
+                          "name": "Cobalt",
+                          "value": "cobalt"
+                        },
+                        {
+                          "name": "Ember",
+                          "value": "ember"
+                        },
+                        {
+                          "name": "Mint",
+                          "value": "mint"
+                        }
+                      ]
+                    }
+                  }
+                },
                 "initialLayout": "src/widgets/year-progress.ios.tsx"
               },
               "android": null
@@ -89,6 +163,43 @@
                   "systemSmall",
                   "systemMedium"
                 ],
+                "configuration": {
+                  "title": "Widget theme",
+                  "description": "Choose an appearance",
+                  "parameters": {
+                    "theme": {
+                      "title": "Theme",
+                      "type": "enum",
+                      "default": "void",
+                      "values": [
+                        {
+                          "name": "Void",
+                          "value": "void"
+                        },
+                        {
+                          "name": "Terminal",
+                          "value": "terminal"
+                        },
+                        {
+                          "name": "Paper",
+                          "value": "paper"
+                        },
+                        {
+                          "name": "Cobalt",
+                          "value": "cobalt"
+                        },
+                        {
+                          "name": "Ember",
+                          "value": "ember"
+                        },
+                        {
+                          "name": "Mint",
+                          "value": "mint"
+                        }
+                      ]
+                    }
+                  }
+                },
                 "initialLayout": "src/widgets/retro-calendar.ios.tsx"
               },
               "android": null
@@ -102,6 +213,43 @@
                   "systemSmall",
                   "systemMedium"
                 ],
+                "configuration": {
+                  "title": "Widget theme",
+                  "description": "Choose an appearance",
+                  "parameters": {
+                    "theme": {
+                      "title": "Theme",
+                      "type": "enum",
+                      "default": "void",
+                      "values": [
+                        {
+                          "name": "Void",
+                          "value": "void"
+                        },
+                        {
+                          "name": "Terminal",
+                          "value": "terminal"
+                        },
+                        {
+                          "name": "Paper",
+                          "value": "paper"
+                        },
+                        {
+                          "name": "Cobalt",
+                          "value": "cobalt"
+                        },
+                        {
+                          "name": "Ember",
+                          "value": "ember"
+                        },
+                        {
+                          "name": "Mint",
+                          "value": "mint"
+                        }
+                      ]
+                    }
+                  }
+                },
                 "initialLayout": "src/widgets/morse-clock.ios.tsx"
               },
               "android": null
@@ -115,6 +263,43 @@
                   "systemSmall",
                   "systemMedium"
                 ],
+                "configuration": {
+                  "title": "Widget theme",
+                  "description": "Choose an appearance",
+                  "parameters": {
+                    "theme": {
+                      "title": "Theme",
+                      "type": "enum",
+                      "default": "void",
+                      "values": [
+                        {
+                          "name": "Void",
+                          "value": "void"
+                        },
+                        {
+                          "name": "Terminal",
+                          "value": "terminal"
+                        },
+                        {
+                          "name": "Paper",
+                          "value": "paper"
+                        },
+                        {
+                          "name": "Cobalt",
+                          "value": "cobalt"
+                        },
+                        {
+                          "name": "Ember",
+                          "value": "ember"
+                        },
+                        {
+                          "name": "Mint",
+                          "value": "mint"
+                        }
+                      ]
+                    }
+                  }
+                },
                 "initialLayout": "src/widgets/minimal-date-time.ios.tsx"
               },
               "android": null
@@ -128,6 +313,43 @@
                   "systemSmall",
                   "systemMedium"
                 ],
+                "configuration": {
+                  "title": "Widget theme",
+                  "description": "Choose an appearance",
+                  "parameters": {
+                    "theme": {
+                      "title": "Theme",
+                      "type": "enum",
+                      "default": "void",
+                      "values": [
+                        {
+                          "name": "Void",
+                          "value": "void"
+                        },
+                        {
+                          "name": "Terminal",
+                          "value": "terminal"
+                        },
+                        {
+                          "name": "Paper",
+                          "value": "paper"
+                        },
+                        {
+                          "name": "Cobalt",
+                          "value": "cobalt"
+                        },
+                        {
+                          "name": "Ember",
+                          "value": "ember"
+                        },
+                        {
+                          "name": "Mint",
+                          "value": "mint"
+                        }
+                      ]
+                    }
+                  }
+                },
                 "initialLayout": "src/widgets/dayloader.ios.tsx"
               },
               "android": null
@@ -141,6 +363,43 @@
                   "systemSmall",
                   "systemMedium"
                 ],
+                "configuration": {
+                  "title": "Widget theme",
+                  "description": "Choose an appearance",
+                  "parameters": {
+                    "theme": {
+                      "title": "Theme",
+                      "type": "enum",
+                      "default": "void",
+                      "values": [
+                        {
+                          "name": "Void",
+                          "value": "void"
+                        },
+                        {
+                          "name": "Terminal",
+                          "value": "terminal"
+                        },
+                        {
+                          "name": "Paper",
+                          "value": "paper"
+                        },
+                        {
+                          "name": "Cobalt",
+                          "value": "cobalt"
+                        },
+                        {
+                          "name": "Ember",
+                          "value": "ember"
+                        },
+                        {
+                          "name": "Mint",
+                          "value": "mint"
+                        }
+                      ]
+                    }
+                  }
+                },
                 "initialLayout": "src/widgets/minimal-calendar.ios.tsx"
               },
               "android": null
@@ -154,6 +413,43 @@
                   "systemSmall",
                   "systemMedium"
                 ],
+                "configuration": {
+                  "title": "Widget theme",
+                  "description": "Choose an appearance",
+                  "parameters": {
+                    "theme": {
+                      "title": "Theme",
+                      "type": "enum",
+                      "default": "void",
+                      "values": [
+                        {
+                          "name": "Void",
+                          "value": "void"
+                        },
+                        {
+                          "name": "Terminal",
+                          "value": "terminal"
+                        },
+                        {
+                          "name": "Paper",
+                          "value": "paper"
+                        },
+                        {
+                          "name": "Cobalt",
+                          "value": "cobalt"
+                        },
+                        {
+                          "name": "Ember",
+                          "value": "ember"
+                        },
+                        {
+                          "name": "Mint",
+                          "value": "mint"
+                        }
+                      ]
+                    }
+                  }
+                },
                 "initialLayout": "src/widgets/month-progress.ios.tsx"
               },
               "android": null
@@ -167,6 +463,43 @@
                   "systemSmall",
                   "systemMedium"
                 ],
+                "configuration": {
+                  "title": "Widget theme",
+                  "description": "Choose an appearance",
+                  "parameters": {
+                    "theme": {
+                      "title": "Theme",
+                      "type": "enum",
+                      "default": "void",
+                      "values": [
+                        {
+                          "name": "Void",
+                          "value": "void"
+                        },
+                        {
+                          "name": "Terminal",
+                          "value": "terminal"
+                        },
+                        {
+                          "name": "Paper",
+                          "value": "paper"
+                        },
+                        {
+                          "name": "Cobalt",
+                          "value": "cobalt"
+                        },
+                        {
+                          "name": "Ember",
+                          "value": "ember"
+                        },
+                        {
+                          "name": "Mint",
+                          "value": "mint"
+                        }
+                      ]
+                    }
+                  }
+                },
                 "initialLayout": "src/widgets/current-weather.ios.tsx"
               },
               "android": null
@@ -180,6 +513,43 @@
                   "systemSmall",
                   "systemMedium"
                 ],
+                "configuration": {
+                  "title": "Widget theme",
+                  "description": "Choose an appearance",
+                  "parameters": {
+                    "theme": {
+                      "title": "Theme",
+                      "type": "enum",
+                      "default": "void",
+                      "values": [
+                        {
+                          "name": "Void",
+                          "value": "void"
+                        },
+                        {
+                          "name": "Terminal",
+                          "value": "terminal"
+                        },
+                        {
+                          "name": "Paper",
+                          "value": "paper"
+                        },
+                        {
+                          "name": "Cobalt",
+                          "value": "cobalt"
+                        },
+                        {
+                          "name": "Ember",
+                          "value": "ember"
+                        },
+                        {
+                          "name": "Mint",
+                          "value": "mint"
+                        }
+                      ]
+                    }
+                  }
+                },
                 "initialLayout": "src/widgets/hourly-forecast.ios.tsx"
               },
               "android": null
@@ -193,6 +563,43 @@
                   "systemSmall",
                   "systemMedium"
                 ],
+                "configuration": {
+                  "title": "Widget theme",
+                  "description": "Choose an appearance",
+                  "parameters": {
+                    "theme": {
+                      "title": "Theme",
+                      "type": "enum",
+                      "default": "void",
+                      "values": [
+                        {
+                          "name": "Void",
+                          "value": "void"
+                        },
+                        {
+                          "name": "Terminal",
+                          "value": "terminal"
+                        },
+                        {
+                          "name": "Paper",
+                          "value": "paper"
+                        },
+                        {
+                          "name": "Cobalt",
+                          "value": "cobalt"
+                        },
+                        {
+                          "name": "Ember",
+                          "value": "ember"
+                        },
+                        {
+                          "name": "Mint",
+                          "value": "mint"
+                        }
+                      ]
+                    }
+                  }
+                },
                 "initialLayout": "src/widgets/weekly-weather.ios.tsx"
               },
               "android": null
@@ -206,6 +613,43 @@
                   "systemSmall",
                   "systemMedium"
                 ],
+                "configuration": {
+                  "title": "Widget theme",
+                  "description": "Choose an appearance",
+                  "parameters": {
+                    "theme": {
+                      "title": "Theme",
+                      "type": "enum",
+                      "default": "void",
+                      "values": [
+                        {
+                          "name": "Void",
+                          "value": "void"
+                        },
+                        {
+                          "name": "Terminal",
+                          "value": "terminal"
+                        },
+                        {
+                          "name": "Paper",
+                          "value": "paper"
+                        },
+                        {
+                          "name": "Cobalt",
+                          "value": "cobalt"
+                        },
+                        {
+                          "name": "Ember",
+                          "value": "ember"
+                        },
+                        {
+                          "name": "Mint",
+                          "value": "mint"
+                        }
+                      ]
+                    }
+                  }
+                },
                 "initialLayout": "src/widgets/sun-times.ios.tsx"
               },
               "android": null
@@ -220,6 +664,43 @@
                   "accessoryRectangular",
                   "accessoryInline"
                 ],
+                "configuration": {
+                  "title": "Widget theme",
+                  "description": "Choose an appearance",
+                  "parameters": {
+                    "theme": {
+                      "title": "Theme",
+                      "type": "enum",
+                      "default": "void",
+                      "values": [
+                        {
+                          "name": "Void",
+                          "value": "void"
+                        },
+                        {
+                          "name": "Terminal",
+                          "value": "terminal"
+                        },
+                        {
+                          "name": "Paper",
+                          "value": "paper"
+                        },
+                        {
+                          "name": "Cobalt",
+                          "value": "cobalt"
+                        },
+                        {
+                          "name": "Ember",
+                          "value": "ember"
+                        },
+                        {
+                          "name": "Mint",
+                          "value": "mint"
+                        }
+                      ]
+                    }
+                  }
+                },
                 "initialLayout": "src/widgets/lock-weather.ios.tsx"
               },
               "android": null
@@ -234,6 +715,43 @@
                   "accessoryRectangular",
                   "accessoryInline"
                 ],
+                "configuration": {
+                  "title": "Widget theme",
+                  "description": "Choose an appearance",
+                  "parameters": {
+                    "theme": {
+                      "title": "Theme",
+                      "type": "enum",
+                      "default": "void",
+                      "values": [
+                        {
+                          "name": "Void",
+                          "value": "void"
+                        },
+                        {
+                          "name": "Terminal",
+                          "value": "terminal"
+                        },
+                        {
+                          "name": "Paper",
+                          "value": "paper"
+                        },
+                        {
+                          "name": "Cobalt",
+                          "value": "cobalt"
+                        },
+                        {
+                          "name": "Ember",
+                          "value": "ember"
+                        },
+                        {
+                          "name": "Mint",
+                          "value": "mint"
+                        }
+                      ]
+                    }
+                  }
+                },
                 "initialLayout": "src/widgets/lock-clock.ios.tsx"
               },
               "android": null
@@ -248,6 +766,43 @@
                   "accessoryRectangular",
                   "accessoryInline"
                 ],
+                "configuration": {
+                  "title": "Widget theme",
+                  "description": "Choose an appearance",
+                  "parameters": {
+                    "theme": {
+                      "title": "Theme",
+                      "type": "enum",
+                      "default": "void",
+                      "values": [
+                        {
+                          "name": "Void",
+                          "value": "void"
+                        },
+                        {
+                          "name": "Terminal",
+                          "value": "terminal"
+                        },
+                        {
+                          "name": "Paper",
+                          "value": "paper"
+                        },
+                        {
+                          "name": "Cobalt",
+                          "value": "cobalt"
+                        },
+                        {
+                          "name": "Ember",
+                          "value": "ember"
+                        },
+                        {
+                          "name": "Mint",
+                          "value": "mint"
+                        }
+                      ]
+                    }
+                  }
+                },
                 "initialLayout": "src/widgets/lock-year-progress.ios.tsx"
               },
               "android": null
@@ -262,6 +817,43 @@
                   "accessoryRectangular",
                   "accessoryInline"
                 ],
+                "configuration": {
+                  "title": "Widget theme",
+                  "description": "Choose an appearance",
+                  "parameters": {
+                    "theme": {
+                      "title": "Theme",
+                      "type": "enum",
+                      "default": "void",
+                      "values": [
+                        {
+                          "name": "Void",
+                          "value": "void"
+                        },
+                        {
+                          "name": "Terminal",
+                          "value": "terminal"
+                        },
+                        {
+                          "name": "Paper",
+                          "value": "paper"
+                        },
+                        {
+                          "name": "Cobalt",
+                          "value": "cobalt"
+                        },
+                        {
+                          "name": "Ember",
+                          "value": "ember"
+                        },
+                        {
+                          "name": "Mint",
+                          "value": "mint"
+                        }
+                      ]
+                    }
+                  }
+                },
                 "initialLayout": "src/widgets/lock-calendar.ios.tsx"
               },
               "android": null

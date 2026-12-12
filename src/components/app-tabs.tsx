@@ -12,9 +12,12 @@ export default function AppTabs() {
   return (
     <NativeTabs
       backgroundColor={colors.background}
-      iconColor={theme.accent}
+      iconColor={{ default: colors.textSecondary, selected: theme.accent }}
       indicatorColor={colors.backgroundElement}
-      labelStyle={{ selected: { color: theme.accent } }}
+      labelStyle={{
+        default: { color: colors.textSecondary },
+        selected: { color: theme.accent },
+      }}
       tintColor={theme.accent}>
       <NativeTabs.Trigger name="index">
         <NativeTabs.Trigger.Label>Widgets</NativeTabs.Trigger.Label>
@@ -25,10 +28,13 @@ export default function AppTabs() {
       </NativeTabs.Trigger>
 
       <NativeTabs.Trigger name="weather">
-        <NativeTabs.Trigger.Label>Weather</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Label selectedStyle={{ color: colors.text }}>
+          Weather
+        </NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon
           src={require('@/assets/images/void-app-icon-final.png')}
           renderingMode="template"
+          selectedColor={colors.text}
         />
       </NativeTabs.Trigger>
 
