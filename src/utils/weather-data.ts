@@ -1,5 +1,5 @@
 import { getWeatherCondition, type WeatherData, type WeatherIcon } from '@/services/weather-api';
-import type { WidgetTheme } from '@/utils/widget-data';
+import { getTwelveHour, type WidgetTheme } from '@/utils/widget-data';
 
 export type CurrentWeatherWidgetProps = {
   locationName: string;
@@ -136,7 +136,7 @@ export function getModernWeatherCalendarProps(
   weekStart.setDate(weekStart.getDate() - ((weekStart.getDay() + 6) % 7));
 
   return {
-    hours: String(date.getHours()).padStart(2, '0'),
+    hours: String(getTwelveHour(date)).padStart(2, '0'),
     minutes: String(date.getMinutes()).padStart(2, '0'),
     period: date.getHours() >= 12 ? 'pm' : 'am',
     weekday: date.toLocaleDateString('en-US', { weekday: 'long' }).toUpperCase(),

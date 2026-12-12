@@ -117,9 +117,27 @@ export function getWidgetTheme(id: string): WidgetTheme {
   return WIDGET_THEMES.find((theme) => theme.id === id) ?? WIDGET_THEMES[0];
 }
 
+export function getTwelveHour(date: Date): number {
+  return date.getHours() % 12 || 12;
+}
+
+export function getMinuteTimelineDates(date: Date): Date[] {
+  const start = new Date(date);
+  start.setSeconds(0, 0);
+  return Array.from({ length: 1441 }, (_, index) => new Date(start.getTime() + index * 60000));
+}
+
+export function getDailyTimelineDates(date: Date): Date[] {
+  return Array.from({ length: 32 }, (_, index) =>
+    index === 0
+      ? new Date(date)
+      : new Date(date.getFullYear(), date.getMonth(), date.getDate() + index),
+  );
+}
+
 export function getDotClockProps(date: Date, theme: WidgetTheme): DotClockWidgetProps {
   return {
-    hours: String(date.getHours()).padStart(2, '0'),
+    hours: String(getTwelveHour(date)).padStart(2, '0'),
     minutes: String(date.getMinutes()).padStart(2, '0'),
     period: date.getHours() >= 12 ? 'pm' : 'am',
     weekday: date.toLocaleDateString('en-US', { weekday: 'long' }).toUpperCase(),
@@ -272,9 +290,9 @@ function toMorse(value: number): string {
 
 export function getMorseClockProps(date: Date, theme: WidgetTheme): MorseClockWidgetProps {
   return {
-    hours: String(date.getHours()).padStart(2, '0'),
+    hours: String(getTwelveHour(date)).padStart(2, '0'),
     minutes: String(date.getMinutes()).padStart(2, '0'),
-    morseHours: toMorse(date.getHours()),
+    morseHours: toMorse(getTwelveHour(date)),
     morseMinutes: toMorse(date.getMinutes()),
     period: date.getHours() >= 12 ? 'pm' : 'am',
     weekday: date.toLocaleDateString('en-US', { weekday: 'long' }).toUpperCase(),

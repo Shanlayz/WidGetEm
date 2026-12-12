@@ -28,13 +28,11 @@ export default function AppTabs() {
       </NativeTabs.Trigger>
 
       <NativeTabs.Trigger name="weather">
-        <NativeTabs.Trigger.Label selectedStyle={{ color: colors.text }}>
-          Weather
-        </NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Label>Weather</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon
-          src={require('@/assets/images/void-app-icon-final.png')}
+          sf={{ default: 'cloud.sun', selected: 'cloud.sun.fill' }}
+          md="partly_cloudy_day"
           renderingMode="template"
-          selectedColor={colors.text}
         />
       </NativeTabs.Trigger>
 

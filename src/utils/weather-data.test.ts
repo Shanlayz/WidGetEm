@@ -82,6 +82,14 @@ test('modern weather calendar combines live weather and the current week', () =>
   assert.equal(props.days.filter((day) => day.today).length, 1);
 });
 
+test('modern weather calendar uses 12-hour time with AM and PM', () => {
+  const props = getModernWeatherCalendarProps(weather, theme, new Date(2026, 11, 11, 18, 55));
+
+  assert.equal(props.hours, '06');
+  assert.equal(props.minutes, '55');
+  assert.equal(props.period, 'pm');
+});
+
 test('hourly and weekly props use forecast values', () => {
   const hourly = getHourlyForecastProps(weather, theme);
   const weekly = getWeeklyWeatherProps(weather, theme);

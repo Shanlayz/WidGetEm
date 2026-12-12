@@ -1,7 +1,7 @@
-import { NativeModules } from 'react-native';
+import { requireOptionalNativeModule } from 'expo';
 
 import type { WeatherData } from '@/services/weather-api';
-import type { WidgetTheme } from '@/utils/widget-data';
+import { getMinuteTimelineDates, type WidgetTheme } from '@/utils/widget-data';
 import {
   getCurrentWeatherProps,
   getHourlyForecastProps,
@@ -21,7 +21,8 @@ export async function syncWeatherWidgets(
   weather: WeatherData,
   theme: WidgetTheme,
 ): Promise<'updated' | 'unavailable' | 'error'> {
-  if (!NativeModules.ExpoWidgets) {
+  if (!requireOptionalNativeModule('ExpoWidgets')) {
+    lastError = 'Expo Widgets is unavailable. Open Widgetem in the signed development build.';
     return 'unavailable';
   }
 
@@ -42,13 +43,12 @@ export async function syncWeatherWidgets(
       import('@/widgets/lock-weather.ios'),
     ]);
 
-    const clockStart = new Date();
-    clockStart.setSeconds(0, 0);
+    const minuteDates = getMinuteTimelineDates(new Date());
     ModernWeatherCalendar.updateTimeline(
-      Array.from({ length: 61 }, (_, index) => {
-        const date = new Date(clockStart.getTime() + index * 60000);
-        return { date, props: getModernWeatherCalendarProps(weather, theme, date) };
-      }),
+      minuteDates.map((date) => ({
+        date,
+        props: getModernWeatherCalendarProps(weather, theme, date),
+      })),
     );
 
     CurrentWeather.updateSnapshot(getCurrentWeatherProps(weather, theme));
@@ -56,6 +56,13 @@ export async function syncWeatherWidgets(
     WeeklyWeather.updateSnapshot(getWeeklyWeatherProps(weather, theme));
     SunTimes.updateSnapshot(getSunTimesProps(weather, theme));
     LockWeather.updateSnapshot(getLockWeatherProps(weather, theme));
+
+    const persistedTimeline = await ModernWeatherCalendar.getTimeline();
+    if (persistedTimeline.length !== minuteDates.length) {
+      throw new Error(
+        `Weather calendar timeline was not saved (${persistedTimeline.length}/${minuteDates.length} entries). Check the App Group and signing profile.`,
+      );
+    }
 
     CurrentWeather.reload();
     ModernWeatherCalendar.reload();

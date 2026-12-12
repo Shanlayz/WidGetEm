@@ -6,6 +6,7 @@ import { LogBox, useColorScheme } from 'react-native';
 import { AnimatedSplashOverlay } from '@/components/animated-icon';
 import AppTabs from '@/components/app-tabs';
 import { WeatherProvider } from '@/hooks/use-weather';
+import { WidgetPreferencesProvider } from '@/hooks/use-widget-preferences';
 
 SplashScreen.preventAutoHideAsync();
 LogBox.ignoreLogs(['[Reanimated] Reduced motion setting is enabled on this device.']);
@@ -24,10 +25,12 @@ export default function TabLayout() {
 
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <WeatherProvider>
-        <AnimatedSplashOverlay />
-        <AppTabs />
-      </WeatherProvider>
+      <WidgetPreferencesProvider>
+        <WeatherProvider>
+          <AnimatedSplashOverlay />
+          <AppTabs />
+        </WeatherProvider>
+      </WidgetPreferencesProvider>
     </ThemeProvider>
   );
 }

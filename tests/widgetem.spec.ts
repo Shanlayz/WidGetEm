@@ -51,6 +51,10 @@ test('gallery renders every widget, switches themes, persists, and reports previ
     });
     await button.click();
     await expect(button).toHaveCSS('background-color', theme.color);
+    await expect(page.getByRole('button', { name: 'Sync widgets', exact: true })).toHaveCSS(
+      'background-color',
+      theme.color,
+    );
     await page.screenshot({
       path: testInfo.outputPath(`gallery-${theme.id}.png`),
       fullPage: true,

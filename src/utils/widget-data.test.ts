@@ -4,10 +4,12 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import {
+  getDailyTimelineDates,
   getDayloaderProps,
   getDotClockProps,
   getMinimalCalendarProps,
   getMinimalDateTimeProps,
+  getMinuteTimelineDates,
   getMonthProgressProps,
   getMorseClockProps,
   getRetroCalendarProps,
@@ -28,6 +30,43 @@ test('dot clock pads local time and uses the selected theme', () => {
   assert.equal(props.dateLabel, 'FRI 11.12');
   assert.equal(props.dayLabel, 'FRI, DEC 11');
   assert.equal(props.accent, theme.accent);
+});
+
+test('clock widgets use 12-hour time with AM and PM', () => {
+  const date = new Date(2026, 11, 11, 18, 5);
+  const dot = getDotClockProps(date, theme);
+  const morse = getMorseClockProps(date, theme);
+
+  assert.equal(dot.hours, '06');
+  assert.equal(dot.period, 'pm');
+  assert.equal(morse.hours, '06');
+  assert.equal(morse.period, 'pm');
+  assert.equal(morse.morseHours, getMorseClockProps(new Date(2026, 11, 11, 6, 5), theme).morseHours);
+});
+
+test('midnight and noon use 12 instead of zero', () => {
+  assert.equal(getDotClockProps(new Date(2026, 11, 11, 0, 0), theme).hours, '12');
+  assert.equal(getDotClockProps(new Date(2026, 11, 11, 12, 0), theme).hours, '12');
+});
+
+test('minute timelines start on the current minute and cover 24 hours', () => {
+  const dates = getMinuteTimelineDates(new Date(2026, 11, 11, 9, 41, 42, 500));
+
+  assert.equal(dates.length, 1441);
+  assert.equal(dates[0].getSeconds(), 0);
+  assert.equal(dates[0].getMilliseconds(), 0);
+  assert.equal(dates.at(-1)!.getTime() - dates[0].getTime(), 1440 * 60000);
+});
+
+test('daily timelines include today and cover the next 31 days', () => {
+  const date = new Date(2026, 11, 11, 9, 41);
+  const dates = getDailyTimelineDates(date);
+
+  assert.equal(dates.length, 32);
+  assert.equal(dates[0].getTime(), date.getTime());
+  assert.equal(dates.at(-1)!.getDate(), 11);
+  assert.equal(dates.at(-1)!.getMonth(), 0);
+  assert.equal(dates.at(-1)!.getFullYear(), 2027);
 });
 
 test('year progress handles leap years and year boundaries', () => {

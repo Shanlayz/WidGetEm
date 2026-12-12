@@ -1,10 +1,12 @@
-import { NativeModules } from 'react-native';
+import { requireOptionalNativeModule } from 'expo';
 
 import {
   getDayloaderProps,
+  getDailyTimelineDates,
   getDotClockProps,
   getMinimalCalendarProps,
   getMinimalDateTimeProps,
+  getMinuteTimelineDates,
   getMonthProgressProps,
   getMorseClockProps,
   getRetroCalendarProps,
@@ -22,7 +24,8 @@ export async function syncWidgets(
   date: Date,
   theme: WidgetTheme,
 ): Promise<'updated' | 'unavailable' | 'error'> {
-  if (!NativeModules.ExpoWidgets) {
+  if (!requireOptionalNativeModule('ExpoWidgets')) {
+    lastError = 'Expo Widgets is unavailable. Open Widgetem in the signed development build.';
     return 'unavailable';
   }
 
@@ -52,18 +55,13 @@ export async function syncWidgets(
       import('@/widgets/lock-year-progress.ios'),
       import('@/widgets/lock-calendar.ios'),
     ]);
-    const clockStart = new Date(date);
-    clockStart.setSeconds(0, 0);
+    const minuteDates = getMinuteTimelineDates(date);
 
     DotClock.updateTimeline(
-      Array.from({ length: 61 }, (_, index) => {
-        const entryDate = new Date(clockStart.getTime() + index * 60000);
-        return { date: entryDate, props: getDotClockProps(entryDate, theme) };
-      }),
-    );
-
-    const minuteDates = Array.from({ length: 61 }, (_, index) =>
-      new Date(clockStart.getTime() + index * 60000),
+      minuteDates.map((entryDate) => ({
+        date: entryDate,
+        props: getDotClockProps(entryDate, theme),
+      })),
     );
 
     MorseClock.updateTimeline(
@@ -87,11 +85,7 @@ export async function syncWidgets(
       })),
     );
 
-    const dailyDates = Array.from({ length: 8 }, (_, index) =>
-      index === 0
-        ? date
-        : new Date(date.getFullYear(), date.getMonth(), date.getDate() + index),
-    );
+    const dailyDates = getDailyTimelineDates(date);
 
     YearProgress.updateTimeline(
       dailyDates.map((entryDate) => ({
@@ -141,6 +135,13 @@ export async function syncWidgets(
         props: getRetroCalendarProps(entryDate, theme),
       })),
     );
+
+    const persistedTimeline = await DotClock.getTimeline();
+    if (persistedTimeline.length !== minuteDates.length) {
+      throw new Error(
+        `DotClock timeline was not saved (${persistedTimeline.length}/${minuteDates.length} entries). Check the App Group and signing profile.`,
+      );
+    }
 
     DotClock.reload();
     RetroCalendar.reload();
