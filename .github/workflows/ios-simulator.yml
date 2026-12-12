@@ -36,7 +36,7 @@ jobs:
           xcodebuild
           -workspace ios/Widgetem.xcworkspace
           -scheme Widgetem
-          -configuration Debug
+          -configuration Release
           -destination "platform=iOS Simulator,id=$DEVICE_ID"
           -derivedDataPath build
           CODE_SIGNING_ALLOWED=NO
@@ -47,7 +47,7 @@ jobs:
       - name: Launch Widgetem and allow automatic sync
         run: |
           set -euo pipefail
-          xcrun simctl install "$DEVICE_ID" build/Build/Products/Debug-iphonesimulator/Widgetem.app
+          xcrun simctl install "$DEVICE_ID" build/Build/Products/Release-iphonesimulator/Widgetem.app
           xcrun simctl launch "$DEVICE_ID" com.mikhhakimisteam.widgetem
           sleep 45
           xcrun simctl io "$DEVICE_ID" screenshot simulator.png
