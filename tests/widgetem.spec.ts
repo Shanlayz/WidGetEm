@@ -85,6 +85,7 @@ test('guide renders its setup and free information', async ({ page }, testInfo) 
   await expect(page.getByText('Put calm on your screen.')).toBeVisible();
   await expect(page.getByText('Add a widget on iPhone')).toBeVisible();
   await expect(page.getByText('Free means free')).toBeVisible();
+  await expect(page.getByText('Background updates', { exact: true })).toBeVisible();
 
   await page.screenshot({
     path: testInfo.outputPath('guide.png'),

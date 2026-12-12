@@ -920,7 +920,8 @@
           ]
         }
       ],
-      "./plugins/withWidgetIdentityFix"
+      "./plugins/withWidgetIdentityFix",
+      "expo-background-task"
     ],
     "experiments": {
       "typedRoutes": true,

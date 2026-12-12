@@ -54,6 +54,9 @@ export function GuideScreen() {
         <Step number="5" title="Add Lock Screen widgets">
           Long-press your Lock Screen, tap Customize, then Lock Screen, and add Widgetem&apos;s clock, calendar, year progress, or weather accessories.
         </Step>
+        <Step number="6" title="Background updates">
+          Widgetem requests background maintenance every 15 minutes. iOS chooses when it runs, so clocks also include 24 hours of timeline entries. Weather uses cached data when offline.
+        </Step>
       </ThemedView>
 
       <ThemedView style={styles.section}>

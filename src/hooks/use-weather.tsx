@@ -1,15 +1,10 @@
 import * as Location from 'expo-location';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 
+import { cacheWeather, FALLBACK_LOCATION } from '@/services/weather-cache';
 import { fetchWeather, type WeatherData } from '@/services/weather-api';
 import { syncWeatherWidgets } from '@/services/weather-updater';
 import type { WidgetTheme } from '@/utils/widget-data';
-
-const FALLBACK_LOCATION = {
-  latitude: 3.139,
-  longitude: 101.6869,
-  name: 'Kuala Lumpur',
-};
 
 type WeatherStatus = 'idle' | 'loading' | 'success' | 'denied' | 'error';
 
@@ -35,6 +30,7 @@ export function WeatherProvider({ children }: { children: React.ReactNode }) {
     setErrorMessage('');
     try {
       const result = await fetchWeather({ latitude, longitude, locationName: name });
+      await cacheWeather(result);
       setWeather(result);
       setStatus('success');
     } catch (error) {

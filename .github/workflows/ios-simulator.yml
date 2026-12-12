@@ -44,6 +44,19 @@ jobs:
           CODE_SIGN_IDENTITY="-"
           DEVELOPMENT_TEAM=""
 
+      - name: Verify background maintenance configuration
+        run: |
+          python3 - <<'PY'
+          import plistlib
+          with open('ios/Widgetem/Info.plist', 'rb') as handle:
+              info = plistlib.load(handle)
+          assert 'processing' in info.get('UIBackgroundModes', []), 'Background processing mode is missing'
+          assert 'com.expo.modules.backgroundtask.processing' in info.get('BGTaskSchedulerPermittedIdentifiers', []), 'Background task identifier is missing'
+          with open('build/Build/Products/Release-iphonesimulator/Widgetem.app/main.jsbundle', 'rb') as handle:
+              bundle = handle.read()
+          assert b'widgetem.widget-maintenance' in bundle, 'Background task is missing from the JavaScript bundle'
+          PY
+
       - name: Launch Widgetem and allow automatic sync
         run: |
           set -euo pipefail
