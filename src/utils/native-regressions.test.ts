@@ -14,6 +14,7 @@ const weatherUpdater = readFileSync(
 );
 const appTabs = readFileSync(new URL('../components/app-tabs.tsx', import.meta.url), 'utf8');
 const homeScreen = readFileSync(new URL('../screens/home/index.tsx', import.meta.url), 'utf8');
+const weatherProvider = readFileSync(new URL('../hooks/use-weather.tsx', import.meta.url), 'utf8');
 
 test('native widget sync checks the Expo module registry instead of legacy NativeModules', () => {
   for (const source of [widgetUpdater, weatherUpdater]) {
@@ -30,6 +31,11 @@ test('native widget sync verifies that timelines were persisted', () => {
 test('home resynchronizes widgets when the app returns to the foreground', () => {
   assert.match(homeScreen, /AppState/);
   assert.match(homeScreen, /AppState\.addEventListener\('change'/);
+});
+
+test('initial weather loading does not block the app with a location prompt', () => {
+  assert.match(weatherProvider, /void loadFallback\(\)/);
+  assert.doesNotMatch(weatherProvider, /void refresh\(\)/);
 });
 
 test('Weather tab uses weather symbols instead of a template app logo', () => {

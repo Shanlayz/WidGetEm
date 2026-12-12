@@ -88,6 +88,9 @@ jobs:
           assert report['timelines']['DotClock']['entries'] == 1441, 'DotClock timeline did not reach shared storage'
           assert report['timelines']['MorseClock']['entries'] == 1441, 'MorseClock timeline did not reach shared storage'
           assert report['timelines']['ModernWeatherCalendar']['entries'] == 1441, 'ModernWeatherCalendar timeline did not reach shared storage'
+          with open('native.log') as handle:
+              native_log = handle.read()
+          assert 'ID type is not Encodable' not in native_log, 'Widget renderer emitted non-encodable ChildIdentity errors'
           PY
 
       - uses: actions/upload-artifact@v4

@@ -76,16 +76,16 @@ export function WeatherProvider({ children }: { children: React.ReactNode }) {
     }
   }, [loadLocation]);
 
-  const useFallback = useCallback(async () => {
+  const loadFallback = useCallback(async () => {
     await loadLocation(FALLBACK_LOCATION.latitude, FALLBACK_LOCATION.longitude, FALLBACK_LOCATION.name);
   }, [loadLocation]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      void refresh();
+      void loadFallback();
     }, 0);
     return () => clearTimeout(timer);
-  }, [refresh]);
+  }, [loadFallback]);
 
   useEffect(() => {
     if (weather && theme) {
@@ -98,8 +98,8 @@ export function WeatherProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({ weather, status, errorMessage, refresh, useFallback, syncTheme }),
-    [weather, status, errorMessage, refresh, useFallback, syncTheme],
+    () => ({ weather, status, errorMessage, refresh, useFallback: loadFallback, syncTheme }),
+    [weather, status, errorMessage, refresh, loadFallback, syncTheme],
   );
 
   return <WeatherContext.Provider value={value}>{children}</WeatherContext.Provider>;

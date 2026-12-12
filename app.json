@@ -919,7 +919,8 @@
             }
           ]
         }
-      ]
+      ],
+      "./plugins/withWidgetIdentityFix"
     ],
     "experiments": {
       "typedRoutes": true,
