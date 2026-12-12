@@ -347,6 +347,16 @@
                           "value": "mint"
                         }
                       ]
+                    },
+                    "startHour": {
+                      "title": "Start hour",
+                      "type": "number",
+                      "default": 0
+                    },
+                    "endHour": {
+                      "title": "End hour",
+                      "type": "number",
+                      "default": 24
                     }
                   }
                 },
@@ -457,7 +467,7 @@
             {
               "name": "CurrentWeather",
               "displayName": "Current Weather",
-              "description": "Live conditions and feels-like temperature",
+              "description": "Displays current weather conditions for your location",
               "ios": {
                 "supportedFamilies": [
                   "systemSmall",
@@ -507,7 +517,7 @@
             {
               "name": "HourlyForecast",
               "displayName": "Hourly Forecast",
-              "description": "Weather and rain chance for the next hours",
+              "description": "Current weather and next 3 hours forecast",
               "ios": {
                 "supportedFamilies": [
                   "systemSmall",
@@ -557,7 +567,7 @@
             {
               "name": "WeeklyWeather",
               "displayName": "Weekly Weather",
-              "description": "A quiet look at the week ahead",
+              "description": "Current weather with 6-day forecast",
               "ios": {
                 "supportedFamilies": [
                   "systemSmall",
@@ -607,7 +617,7 @@
             {
               "name": "SunTimes",
               "displayName": "Sun Times",
-              "description": "Sunrise, sunset, and golden hours",
+              "description": "Sunrise and sunset times",
               "ios": {
                 "supportedFamilies": [
                   "systemSmall",
@@ -657,7 +667,7 @@
             {
               "name": "LockWeather",
               "displayName": "Lock Screen Weather",
-              "description": "Current conditions on your Lock Screen",
+              "description": "Current weather with temperature and conditions",
               "ios": {
                 "supportedFamilies": [
                   "accessoryCircular",

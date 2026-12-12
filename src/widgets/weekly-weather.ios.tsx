@@ -69,7 +69,7 @@ const WeeklyWeather = (
       <Text modifiers={[font({ size: 9, weight: 'semibold' }), foregroundStyle(props.secondary)]}>
         THIS WEEK · {props.locationName.toUpperCase()}
       </Text>
-      {props.days.slice(0, 4).map((day, index) => (
+      {props.days.slice(0, 6).map((day, index) => (
         <HStack key={index} spacing={8}>
           <Text modifiers={[font({ size: 10, weight: 'semibold' }), foregroundStyle(props.foreground)]}>
             {day.weekday}

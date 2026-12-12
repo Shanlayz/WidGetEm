@@ -22,7 +22,7 @@ const styles = StyleSheet.create({
     fontWeight: 500,
   },
   smallBold: {
-    fontFamily: 'SpaceGroteskBold',
+    fontFamily: 'Ndot47',
     fontSize: 14,
     lineHeight: 20,
     fontWeight: 700,
@@ -34,13 +34,13 @@ const styles = StyleSheet.create({
     fontWeight: 500,
   },
   title: {
-    fontFamily: 'SpaceGroteskBold',
+    fontFamily: 'Ndot47',
     fontSize: 48,
     fontWeight: 600,
     lineHeight: 52,
   },
   subtitle: {
-    fontFamily: 'SpaceGroteskBold',
+    fontFamily: 'Ndot47',
     fontSize: 32,
     lineHeight: 44,
     fontWeight: 600,

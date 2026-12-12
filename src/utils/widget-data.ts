@@ -207,6 +207,9 @@ export type DayloaderWidgetProps = {
   progress: number;
   hoursElapsed: number;
   minutesElapsed: number;
+  durationMinutes: number;
+  startLabel: string;
+  endLabel: string;
   accent: string;
   background: string;
   foreground: string;
@@ -282,15 +285,27 @@ export function getMinimalDateTimeProps(date: Date, theme: WidgetTheme): Minimal
   };
 }
 
-export function getDayloaderProps(date: Date, theme: WidgetTheme): DayloaderWidgetProps {
-  const minutesElapsed = date.getHours() * 60 + date.getMinutes();
-  const progress = minutesElapsed / 1440;
+export function getDayloaderProps(
+  date: Date,
+  theme: WidgetTheme,
+  startHour = 0,
+  endHour = 24,
+): DayloaderWidgetProps {
+  const currentMinutes = date.getHours() * 60 + date.getMinutes();
+  const startMinutes = startHour * 60;
+  const endMinutes = endHour * 60;
+  const durationMinutes = Math.max(endMinutes - startMinutes, 1);
+  const elapsed = Math.min(Math.max(currentMinutes - startMinutes, 0), durationMinutes);
+  const progress = elapsed / durationMinutes;
 
   return {
     percent: Math.floor(progress * 100),
     progress,
-    hoursElapsed: date.getHours(),
-    minutesElapsed,
+    hoursElapsed: Math.floor(progress * 24),
+    minutesElapsed: elapsed,
+    durationMinutes,
+    startLabel: `${String(startHour).padStart(2, '0')}:00`,
+    endLabel: `${String(endHour).padStart(2, '0')}:00`,
     accent: theme.accent,
     background: theme.background,
     foreground: theme.foreground,

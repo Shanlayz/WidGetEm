@@ -1,3 +1,5 @@
+import { Image } from 'expo-image';
+
 import { ThemedButton } from '@/components/themed-button';
 import { useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
@@ -100,6 +102,7 @@ export function HomeScreen() {
       style={{ backgroundColor: appTheme.background }}
       contentContainerStyle={styles.content}>
       <ThemedView style={styles.hero}>
+        <Image source={require('@/assets/images/void-app-icon-final.png')} style={styles.appIcon} />
         <ThemedView type="backgroundSelected" style={styles.freeBadge}>
           <ThemedText style={styles.freeText}>FREE FOREVER</ThemedText>
         </ThemedView>
@@ -282,6 +285,11 @@ const styles = StyleSheet.create({
   hero: {
     gap: Spacing.three,
     paddingTop: Spacing.four,
+  },
+  appIcon: {
+    borderRadius: 12,
+    height: 48,
+    width: 48,
   },
   freeBadge: {
     alignSelf: 'flex-start',

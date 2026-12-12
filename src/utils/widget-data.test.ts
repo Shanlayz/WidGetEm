@@ -67,6 +67,16 @@ test('new clock widgets format Morse, minimal time, and day progress', () => {
   assert.equal(dayloader.percent, 40);
 });
 
+test('dayloader supports a custom work-hour range', () => {
+  const props = getDayloaderProps(new Date(2026, 11, 11, 9, 41), theme, 9, 17);
+  assert.equal(props.minutesElapsed, 41);
+  assert.equal(props.durationMinutes, 480);
+  assert.equal(props.percent, 8);
+  assert.equal(props.hoursElapsed, 2);
+  assert.equal(props.startLabel, '09:00');
+  assert.equal(props.endLabel, '17:00');
+});
+
 test('minimal calendar spans two weeks from Sunday and highlights today once', () => {
   const props = getMinimalCalendarProps(new Date(2026, 11, 11), theme);
 

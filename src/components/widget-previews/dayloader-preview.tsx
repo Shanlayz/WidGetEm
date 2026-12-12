@@ -25,7 +25,7 @@ export function DayloaderPreview({ props }: { props: DayloaderWidgetProps }) {
         })}
       </View>
       <Text style={[styles.caption, { color: props.secondary }]}>
-        {props.minutesElapsed} OF 1440 MINUTES
+        {props.minutesElapsed} OF {props.durationMinutes} MINUTES · {props.startLabel}–{props.endLabel}
       </Text>
     </View>
   );

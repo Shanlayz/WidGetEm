@@ -54,7 +54,7 @@ export function WeeklyWeatherPreview({ props }: { props: WeeklyWeatherWidgetProp
         THIS WEEK · {props.locationName.toUpperCase()}
       </Text>
       <View style={styles.weekList}>
-        {props.days.slice(0, 4).map((day, index) => (
+        {props.days.slice(0, 6).map((day, index) => (
           <View key={index} style={styles.weekRow}>
             <Text style={[styles.weekday, { color: props.foreground }]}>{day.weekday}</Text>
             <WeatherGlyph icon={day.conditionIcon} color={props.accent} size={21} />
