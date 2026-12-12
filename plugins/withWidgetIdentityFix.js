@@ -27,7 +27,7 @@ module.exports = function withWidgetIdentityFix(config) {
     if (!source.includes('extension ExpoSwiftUI.ChildIdentity:')) {
       source = source.replace(
         'internal import ExpoWidgets',
-        'internal import ExpoWidgets\ninternal import ExpoModulesCore',
+        'internal import ExpoWidgets\npublic import ExpoModulesCore',
       );
       source = `${source.trimEnd()}\n${conformance}`;
       await fs.promises.writeFile(indexPath, source);
