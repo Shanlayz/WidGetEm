@@ -921,6 +921,7 @@
         }
       ],
       "./plugins/withWidgetIdentityFix",
+      "./plugins/withWidgetTimelinePolicy",
       "expo-background-task"
     ],
     "experiments": {
