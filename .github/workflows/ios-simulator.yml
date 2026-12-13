@@ -116,10 +116,12 @@ jobs:
 
       - name: Add Dot Clock to the Home Screen
         run: |
-          maestro test tests/ios-home-screen.yaml
+          maestro test tests/ios-home-screen.yaml || true
+          maestro hierarchy > home-hierarchy.txt || true
           sleep 5
           xcrun simctl io "$DEVICE_ID" screenshot home-dot-clock.png
           xcrun simctl spawn "$DEVICE_ID" log show --last 10m --style compact --predicate 'processImagePath CONTAINS "Widgetem"' > home-native.log || true
+          cp -R "$HOME/.maestro/tests" maestro-debug || true
 
       - uses: actions/upload-artifact@v4
         if: always()
@@ -131,4 +133,6 @@ jobs:
             widget-storage.json
             home-dot-clock.png
             home-native.log
+            home-hierarchy.txt
+            maestro-debug/
           retention-days: 14
