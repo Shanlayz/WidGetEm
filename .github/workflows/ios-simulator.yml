@@ -107,7 +107,9 @@ jobs:
           PY
 
       - name: Install Maestro
-        run: brew install maestro
+        run: |
+          brew install maestro
+          echo "$(brew --prefix maestro)/bin" >> "$GITHUB_PATH"
 
       - name: Add Dot Clock to the Home Screen
         run: |
