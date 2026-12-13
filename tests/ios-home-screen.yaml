@@ -11,7 +11,8 @@ appId: com.mikhhakimisteam.widgetem
 - inputText: "Dot Clock"
 - tapOn: "Dot Clock"
 - waitForAnimationToEnd
-- scrollUntilVisible: "Add Widget"
+- scrollUntilVisible:
+    text: "Add Widget"
 - tapOn: "Add Widget"
 - tapOn: "Done"
 - waitForAnimationToEnd
