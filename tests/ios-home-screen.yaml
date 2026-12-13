@@ -1,0 +1,16 @@
+appId: com.mikhhakimisteam.widgetem
+---
+- stopApp
+- pressKey: home
+- longPressOn:
+    point: "50%,65%"
+- tapOn:
+    point: "8%,7%"
+- tapOn:
+    text: "Search.*"
+- inputText: "Dot Clock"
+- tapOn: "Dot Clock"
+- waitForAnimationToEnd
+- tapOn: "Add Widget"
+- tapOn: "Done"
+- waitForAnimationToEnd

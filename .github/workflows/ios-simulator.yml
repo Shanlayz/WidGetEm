@@ -106,6 +106,16 @@ jobs:
           assert 'ID type is not Encodable' not in native_log, 'Widget renderer emitted non-encodable ChildIdentity errors'
           PY
 
+      - name: Install Maestro
+        run: brew install maestro
+
+      - name: Add Dot Clock to the Home Screen
+        run: |
+          maestro test tests/ios-home-screen.yaml
+          sleep 5
+          xcrun simctl io "$DEVICE_ID" screenshot home-dot-clock.png
+          xcrun simctl spawn "$DEVICE_ID" log show --last 10m --style compact --predicate 'processImagePath CONTAINS "Widgetem"' > home-native.log || true
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -114,4 +124,6 @@ jobs:
             simulator.png
             native.log
             widget-storage.json
+            home-dot-clock.png
+            home-native.log
           retention-days: 14
