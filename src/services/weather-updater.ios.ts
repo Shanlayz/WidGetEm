@@ -21,7 +21,8 @@ export async function syncWeatherWidgets(
   weather: WeatherData,
   theme: WidgetTheme,
 ): Promise<'updated' | 'unavailable' | 'error'> {
-  if (!requireOptionalNativeModule('ExpoWidgets')) {
+  const widgetsModule = requireOptionalNativeModule('ExpoWidgets');
+  if (!widgetsModule) {
     lastError = 'Expo Widgets is unavailable. Open Widgetem in the signed development build.';
     return 'unavailable';
   }
@@ -64,12 +65,7 @@ export async function syncWeatherWidgets(
       );
     }
 
-    CurrentWeather.reload();
-    ModernWeatherCalendar.reload();
-    HourlyForecast.reload();
-    WeeklyWeather.reload();
-    SunTimes.reload();
-    LockWeather.reload();
+    widgetsModule.reloadAllWidgets();
     lastError = '';
     return 'updated';
   } catch (error) {

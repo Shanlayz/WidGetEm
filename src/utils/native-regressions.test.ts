@@ -28,6 +28,13 @@ test('native widget sync verifies that timelines were persisted', () => {
   assert.match(weatherUpdater, /ModernWeatherCalendar\.getTimeline\(\)/);
 });
 
+test('native widget sync coalesces reloads into one WidgetKit refresh', () => {
+  assert.match(widgetUpdater, /reloadAllWidgets\(\)/);
+  assert.match(weatherUpdater, /reloadAllWidgets\(\)/);
+  assert.doesNotMatch(widgetUpdater, /DotClock\.reload\(\)/);
+  assert.doesNotMatch(weatherUpdater, /ModernWeatherCalendar\.reload\(\)/);
+});
+
 test('home resynchronizes widgets when the app returns to the foreground', () => {
   assert.match(homeScreen, /AppState/);
   assert.match(homeScreen, /AppState\.addEventListener\('change'/);

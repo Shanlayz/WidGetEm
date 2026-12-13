@@ -24,7 +24,8 @@ export async function syncWidgets(
   date: Date,
   theme: WidgetTheme,
 ): Promise<'updated' | 'unavailable' | 'error'> {
-  if (!requireOptionalNativeModule('ExpoWidgets')) {
+  const widgetsModule = requireOptionalNativeModule('ExpoWidgets');
+  if (!widgetsModule) {
     lastError = 'Expo Widgets is unavailable. Open Widgetem in the signed development build.';
     return 'unavailable';
   }
@@ -143,17 +144,7 @@ export async function syncWidgets(
       );
     }
 
-    DotClock.reload();
-    RetroCalendar.reload();
-    YearProgress.reload();
-    MorseClock.reload();
-    MinimalDateTime.reload();
-    Dayloader.reload();
-    MinimalCalendar.reload();
-    MonthProgress.reload();
-    LockClock.reload();
-    LockYearProgress.reload();
-    LockCalendar.reload();
+    widgetsModule.reloadAllWidgets();
     lastError = '';
     return 'updated';
   } catch (error) {
