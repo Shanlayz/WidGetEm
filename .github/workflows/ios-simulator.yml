@@ -108,8 +108,11 @@ jobs:
 
       - name: Install Maestro
         run: |
-          brew install maestro
+          brew tap mobile-dev-inc/tap
+          brew trust --formula mobile-dev-inc/tap/maestro
+          brew install mobile-dev-inc/tap/maestro
           echo "$(brew --prefix)/bin" >> "$GITHUB_PATH"
+          maestro --help
 
       - name: Add Dot Clock to the Home Screen
         run: |
