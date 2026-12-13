@@ -2,8 +2,8 @@ appId: com.mikhhakimisteam.widgetem
 ---
 - stopApp
 - pressKey: home
-- longPressOn:
-    point: "50%,65%"
+- longPressOn: "Widgetem"
+- tapOn: "Edit Home Screen"
 - tapOn:
     point: "8%,7%"
 - tapOn:
@@ -11,6 +11,7 @@ appId: com.mikhhakimisteam.widgetem
 - inputText: "Dot Clock"
 - tapOn: "Dot Clock"
 - waitForAnimationToEnd
+- scrollUntilVisible: "Add Widget"
 - tapOn: "Add Widget"
 - tapOn: "Done"
 - waitForAnimationToEnd
