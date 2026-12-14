@@ -2,6 +2,7 @@ appId: com.mikhhakimisteam.widgetem
 ---
 - stopApp
 - pressKey: home
+- swipe: LEFT
 - longPressOn: "Widgetem"
 - tapOn: "Edit Home Screen"
 - tapOn:
