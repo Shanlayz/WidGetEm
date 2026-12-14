@@ -9,9 +9,9 @@ jobs:
   unsigned-ios:
     runs-on: macos-26
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: 22.23.4
 
@@ -47,7 +47,7 @@ jobs:
           zip -qry Widgetem-unsigned.ipa Payload
           shasum -a 256 Widgetem-unsigned.ipa > Widgetem-unsigned.ipa.sha256
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7.0.2
         with:
           name: Widgetem-unsigned-ipa
           path: |
