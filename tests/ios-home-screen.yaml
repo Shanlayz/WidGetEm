@@ -4,8 +4,8 @@ appId: com.mikhhakimisteam.widgetem
 - pressKey: home
 - swipe:
     direction: LEFT
-- longPressOn: "Widgetem"
-- tapOn: "Edit Home Screen"
+- longPressOn:
+    point: "50%,75%"
 - tapOn:
     point: "8%,7%"
 - tapOn:
