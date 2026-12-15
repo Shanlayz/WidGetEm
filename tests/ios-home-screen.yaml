@@ -12,7 +12,7 @@ appId: com.mikhhakimisteam.widgetem
 - tapOn:
     text: "Search.*"
 - inputText: "Widgetem"
-- tapOn: "Dot Clock"
+- tapOn: "Widgetem"
 - waitForAnimationToEnd
 - tapOn: "Done"
 - waitForAnimationToEnd
