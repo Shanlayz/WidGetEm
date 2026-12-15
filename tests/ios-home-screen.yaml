@@ -11,7 +11,7 @@ appId: com.mikhhakimisteam.widgetem
 - tapOn: "Add Widget"
 - tapOn:
     text: "Search.*"
-- inputText: "Dot Clock"
+- inputText: "Widgetem"
 - tapOn: "Dot Clock"
 - waitForAnimationToEnd
 - tapOn: "Done"
