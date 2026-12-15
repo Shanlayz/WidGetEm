@@ -1,7 +1,7 @@
 /// <reference types="node" />
 
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
 const widgetUpdater = readFileSync(
@@ -23,9 +23,9 @@ test('native widget sync checks the Expo module registry instead of legacy Nativ
   }
 });
 
-test('native widget sync verifies that timelines were persisted', () => {
-  assert.match(widgetUpdater, /DotClock\.getTimeline\(\)/);
-  assert.match(weatherUpdater, /ModernWeatherCalendar\.getTimeline\(\)/);
+test('native widget sync verifies shared data was persisted', () => {
+  assert.match(widgetUpdater, /getValue\('theme'\)/);
+  assert.match(weatherUpdater, /getValue\('weather'\)/);
 });
 
 test('native widget sync coalesces reloads into one WidgetKit refresh', () => {
@@ -35,16 +35,48 @@ test('native widget sync coalesces reloads into one WidgetKit refresh', () => {
   assert.doesNotMatch(weatherUpdater, /ModernWeatherCalendar\.reload\(\)/);
 });
 
-test('clock widgets request a fresh timeline every minute', () => {
-  const pluginPath = new URL('../../plugins/withWidgetTimelinePolicy.js', import.meta.url);
-  assert.equal(existsSync(pluginPath), true, 'withWidgetTimelinePolicy.js is missing');
-  const plugin = readFileSync(pluginPath, 'utf8');
-  assert.match(plugin, /addingTimeInterval\(60\)/);
+test('native clock providers request a fresh timeline every minute without placeholders', () => {
   const dotClock = readFileSync(
     new URL('../../ios/ExpoWidgetsTarget/DotClock.swift', import.meta.url),
     'utf8',
   );
-  assert.match(dotClock, /policy: \.after\(Date\(\)\.addingTimeInterval\(60\)\)/);
+  assert.match(dotClock, /byAdding: \.minute, value: 1/);
+  assert.doesNotMatch(dotClock, /WidgetsLayoutRegistry\.initialProps/);
+  assert.doesNotMatch(dotClock, /WidgetsDynamicView/);
+});
+
+test('all 17 widgets use native SwiftUI views instead of the JavaScript renderer', () => {
+  const names = [
+    'DotClock',
+    'YearProgress',
+    'RetroCalendar',
+    'MorseClock',
+    'MinimalDateTime',
+    'Dayloader',
+    'MinimalCalendar',
+    'MonthProgress',
+    'CurrentWeather',
+    'ModernWeatherCalendar',
+    'HourlyForecast',
+    'WeeklyWeather',
+    'SunTimes',
+    'LockWeather',
+    'LockClock',
+    'LockYearProgress',
+    'LockCalendar',
+  ];
+  const nativeView = readFileSync(
+    new URL('../../ios/ExpoWidgetsTarget/NativeWidgetView.swift', import.meta.url),
+    'utf8',
+  );
+  for (const name of names) {
+    assert.match(nativeView, new RegExp(`case "${name}"`));
+    const source = readFileSync(
+      new URL(`../../ios/ExpoWidgetsTarget/${name}.swift`, import.meta.url),
+      'utf8',
+    );
+    assert.doesNotMatch(source, /WidgetsDynamicView|evaluateLayout|WidgetsLayoutRegistry/);
+  }
 });
 
 test('home resynchronizes widgets when the app returns to the foreground', () => {

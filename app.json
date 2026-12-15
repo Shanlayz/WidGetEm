@@ -920,8 +920,7 @@
           ]
         }
       ],
-      "./plugins/withWidgetIdentityFix",
-      "./plugins/withWidgetTimelinePolicy",
+      "./plugins/withNativeWidgets",
       "expo-background-task"
     ],
     "experiments": {
