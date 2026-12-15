@@ -130,7 +130,7 @@ struct ${name}TimelineProvider: AppIntentTimelineProvider {
 }
 
 struct ${name}EntryView: View {
-  @Environment(\.widgetFamily) var widgetFamily
+  @Environment(\.widgetFamily) var widgetFamily: WidgetFamily
   var entry: ${name}TimelineProvider.Entry
 
   var body: some View {
