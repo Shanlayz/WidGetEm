@@ -5,7 +5,7 @@ struct NativeWidgetView: View {
   let name: String
   let date: Date
   let theme: String
-  let family: WidgetFamily
+  let family: WidgetFamily?
   var startHour: Int? = nil
   var endHour: Int? = nil
 
