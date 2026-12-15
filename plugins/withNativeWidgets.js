@@ -130,7 +130,7 @@ struct ${name}TimelineProvider: AppIntentTimelineProvider {
 }
 
 struct ${name}EntryView: View {
-  @Environment(\.widgetFamily) var widgetFamily: WidgetFamily?
+  @Environment(\.self) var environment: EnvironmentValues
   var entry: ${name}TimelineProvider.Entry
 
   var body: some View {
@@ -138,7 +138,7 @@ struct ${name}EntryView: View {
       name: entry.name,
       date: entry.date,
       theme: entry.configuration.theme.rawValue,
-      family: widgetFamily${dayloaderViewParameters}
+      family: environment.widgetFamily${dayloaderViewParameters}
     )
   }
 }
