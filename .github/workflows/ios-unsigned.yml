@@ -25,6 +25,20 @@ jobs:
         working-directory: ios
         run: pod install
 
+      - name: Compile widget extension
+        run: >
+          xcodebuild
+          -workspace ios/Widgetem.xcworkspace
+          -target ExpoWidgetsTarget
+          -configuration Release
+          -destination generic/platform=iOS
+          -derivedDataPath build
+          CODE_SIGNING_ALLOWED=NO
+          CODE_SIGNING_REQUIRED=NO
+          CODE_SIGN_IDENTITY=""
+          DEVELOPMENT_TEAM=""
+          build
+
       - name: Build unsigned device app
         run: >
           xcodebuild

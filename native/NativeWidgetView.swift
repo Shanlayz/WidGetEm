@@ -478,7 +478,7 @@ struct NativeDotCharacter: View {
               .opacity(dot == "1" ? 1 : 0.3)
           }
         }
-      })
+      }
     }
   }
 }
@@ -554,7 +554,7 @@ struct NativeProgressDots: View {
               .opacity(index < elapsed ? 1 : 0.4)
           }
         }
-      })
+      }
     }
   }
 }
