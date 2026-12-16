@@ -45,7 +45,7 @@ struct NativeWidgetView: View {
         .font(.system(size: isMedium ? 11 : 9, weight: .bold, design: .monospaced))
         .foregroundStyle(palette.foreground)
       HStack(spacing: isMedium ? 6 : 3) {
-        ForEach(Array(characters.enumerated(), id: \.offset) { index, character in
+        ForEach(Array(characters.enumerated()), id: \.offset) { index, character in
           NativeDotCharacter(character: character, size: isMedium ? 6 : 3,
                              accent: palette.accent, muted: palette.muted)
         }
@@ -76,7 +76,7 @@ struct NativeWidgetView: View {
       Text(nativeDateLabel(date))
         .font(.system(size: 12, weight: .semibold))
         .foregroundStyle(palette.foreground)
-      NativeMorseLine(value: nativeMorse(nativeHour24(date)), palette: palette)
+      NativeMorseLine(value: nativeMorse(Int(nativeHour24(date)) ?? 0), palette: palette)
       NativeMorseLine(value: nativeMorse(Int(nativeMinutes(date)) ?? 0), palette: palette)
       HStack(spacing: 8) {
         Image(systemName: "bolt.fill").foregroundStyle(palette.secondary)
@@ -106,7 +106,7 @@ struct NativeWidgetView: View {
   }
 
   private var dayloader: some View {
-    let values = nativeDayloaderValues(date, start: startHour ?? 0, end: endHour ?? 24)
+    let values = nativeDayloaderValues(date, start: startHour, end: endHour)
     return VStack(alignment: .leading, spacing: 10) {
       Text("DAYLOADER")
         .font(.system(size: 9, weight: .semibold))
@@ -172,8 +172,8 @@ struct NativeWidgetView: View {
         .font(.system(size: 11, weight: .bold))
         .foregroundStyle(palette.accent)
       Grid(horizontalSpacing: 3, verticalSpacing: 3) {
-        Grid.Row {
-          ForEach(Array(["S", "M", "T", "W", "T", "F", "S"].enumerated(), id: \.offset) { _, label in
+        GridRow {
+          ForEach(Array(["S", "M", "T", "W", "T", "F", "S"].enumerated()), id: \.offset) { _, label in
             Text(label)
               .font(.system(size: 8, weight: .semibold))
               .foregroundStyle(palette.secondary)
@@ -181,7 +181,7 @@ struct NativeWidgetView: View {
           }
         }
         ForEach(0..<6) { week in
-          Grid.Row {
+          GridRow {
             ForEach(0..<7) { column in
               NativeCalendarCell(day: days[week * 7 + column], palette: palette,
                                  width: isMedium ? 24 : 17, height: isMedium ? 22 : 17)
@@ -469,9 +469,9 @@ struct NativeDotCharacter: View {
   var body: some View {
     let pattern = Self.patterns[character] ?? Self.patterns["0"]!
     return VStack(spacing: 2) {
-      ForEach(Array(pattern.enumerated(), id: \.offset) { _, row in
+      ForEach(Array(pattern.enumerated()), id: \.offset) { _, row in
         HStack(spacing: 2) {
-          ForEach(Array(row.enumerated(), id: \.offset) { _, dot in
+          ForEach(Array(row.enumerated()), id: \.offset) { _, dot in
             Circle()
               .fill(dot == "1" ? accent : muted)
               .frame(width: size, height: size)
@@ -489,7 +489,7 @@ struct NativeMorseLine: View {
 
   var body: some View {
     HStack(spacing: 3) {
-      ForEach(Array(value.replacingOccurrences(of: " ", with: "").enumerated(), id: \.offset) { index, symbol in
+      ForEach(Array(value.replacingOccurrences(of: " ", with: "").enumerated()), id: \.offset) { index, symbol in
         if symbol == "-" {
           RoundedRectangle(cornerRadius: 2)
             .fill(index % 3 == 0 ? palette.accent : palette.foreground)
@@ -545,7 +545,7 @@ struct NativeProgressDots: View {
       (row * columns..<min(total, row * columns + columns)).map { $0 }
     }
     return VStack(spacing: 2) {
-      ForEach(Array(rows.enumerated(), id: \.offset) { _, days in
+      ForEach(Array(rows.enumerated()), id: \.offset) { _, days in
         HStack(spacing: 2) {
           ForEach(days, id: \.self) { index in
             Circle()
