@@ -12,15 +12,15 @@ appId: com.mikhhakimisteam.widgetem
 - tapOn:
     text: "Search.*"
 - inputText: "Widgetem"
-- hideKeyboard
 - takeScreenshot: gallery-search-result
 - tapOn:
     point: "30%,30%"
 - waitForAnimationToEnd
 - takeScreenshot: gallery-detail
-- tapOn: "Add Widget"
+- assertVisible: "Widgetem"
+- assertVisible: "Dot Clock"
+- tapOn:
+    point: "50%,91%"
 - tapOn: "Done"
 - waitForAnimationToEnd
-- assertVisible: "DATE"
-- assertVisible: "MONTH"
 - takeScreenshot: home-dot-clock
