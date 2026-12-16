@@ -4,15 +4,12 @@ import WidgetKit
 struct NativeWidgetView: View {
   let name: String
   let date: Date
-  let theme: String
-  let family: WidgetFamily
-  var startHour: Int? = nil
-  var endHour: Int? = nil
+  let theme: String?
+  let isMedium: Bool
+  var startHour: Int = 7
+  var endHour: Int = 22
 
-  private var palette: NativePalette { NativePalette.theme(theme) }
-  private var isLockWidget: Bool { name.hasPrefix("Lock") }
-  private var isSmall: Bool { family == .systemSmall }
-  private var isMedium: Bool { family == .systemMedium }
+  private var isSmall: Bool { !isMedium }
 
   var body: some View {
     Group {

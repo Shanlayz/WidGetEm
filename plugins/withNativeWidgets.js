@@ -130,16 +130,17 @@ struct ${name}TimelineProvider: AppIntentTimelineProvider {
 }
 
 struct ${name}EntryView: View {
-  @Environment(\.self) var environment
   var entry: ${name}TimelineProvider.Entry
 
   var body: some View {
-    NativeWidgetView(
-      name: entry.name,
-      date: entry.date,
-      theme: entry.configuration.theme.rawValue,
-      family: environment.widgetFamily${dayloaderViewParameters}
-    )
+    GeometryReader { geometry in
+      NativeWidgetView(
+        name: entry.name,
+        date: entry.date,
+        theme: entry.configuration.theme.rawValue,
+        isMedium: geometry.size.width > 200${dayloaderViewParameters}
+      )
+    }
   }
 }
 
