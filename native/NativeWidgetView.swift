@@ -10,6 +10,10 @@ struct NativeWidgetView: View {
   var endHour: Int = 22
 
   private var isSmall: Bool { !isMedium }
+  private var isLockWidget: Bool { name.hasPrefix("Lock") }
+  private var palette: NativePalette {
+    NativePalette.theme(theme ?? WidgetemShared.currentTheme())
+  }
 
   var body: some View {
     Group {
@@ -35,7 +39,6 @@ struct NativeWidgetView: View {
       }
     }
     .containerBackground(isLockWidget ? Color.clear : palette.background, for: .widget)
-    .widgetRenderingMode(isLockWidget ? .vibrant : .fullColor)
   }
 
   private var dotClock: some View {
