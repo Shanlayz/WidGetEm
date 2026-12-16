@@ -74,6 +74,7 @@ jobs:
           python3 - <<'PY'
           import json
           import os
+          import pathlib
           import plistlib
 
           device = os.environ['DEVICE_ID']
@@ -84,26 +85,28 @@ jobs:
               for name in files:
                   if name == f'{group}.plist':
                       candidates.append(os.path.join(current, name))
-          report = {'group': group, 'preference_files': candidates, 'timelines': {}}
+          report = {'group': group, 'preference_files': candidates, 'theme': None, 'weather': None}
           for path in candidates:
               with open(path, 'rb') as handle:
                   preferences = plistlib.load(handle)
-              for name in ('DotClock', 'MorseClock', 'ModernWeatherCalendar'):
-                  key = f'__expo_widgets_{name}_timeline'
-                  value = preferences.get(key)
-                  report['timelines'][name] = {
-                      'entries': len(value) if isinstance(value, list) else 0,
-                      'first': value[0] if isinstance(value, list) and value else None,
-                  }
+              report['theme'] = preferences.get('theme')
+              weather = preferences.get('weather')
+              if isinstance(weather, str):
+                  report['weather'] = json.loads(weather)
+          providers = list(pathlib.Path('ios/Pods').rglob('ExpoModulesProvider.swift'))
+          report['module_provider_files'] = [str(path) for path in providers]
+          report['data_module_registered'] = any('WidgetemDataModule.self' in path.read_text() for path in providers)
           with open('widget-storage.json', 'w') as handle:
               json.dump(report, handle, indent=2, default=str)
           print(json.dumps(report, indent=2, default=str))
-          assert report['timelines']['DotClock']['entries'] == 1441, 'DotClock timeline did not reach shared storage'
-          assert report['timelines']['MorseClock']['entries'] == 1441, 'MorseClock timeline did not reach shared storage'
-          assert report['timelines']['ModernWeatherCalendar']['entries'] == 1441, 'ModernWeatherCalendar timeline did not reach shared storage'
+          assert report['data_module_registered'], 'WidgetemDataModule is missing from Expo module registration'
+          assert isinstance(report['theme'], str) and report['theme'], 'Theme did not reach shared App Group storage'
+          assert isinstance(report['weather'], dict), 'Weather JSON did not reach shared App Group storage'
+          assert report['weather'].get('locationName'), 'Shared weather has no location name'
           with open('native.log') as handle:
               native_log = handle.read()
           assert 'ID type is not Encodable' not in native_log, 'Widget renderer emitted non-encodable ChildIdentity errors'
+          assert 'Native widget data is unavailable' not in native_log, 'WidgetemData was unavailable at runtime'
           PY
 
       - name: Install Maestro
@@ -116,12 +119,14 @@ jobs:
 
       - name: Add Dot Clock to the Home Screen
         run: |
-          maestro test tests/ios-home-screen.yaml || true
+          status=0
+          maestro test tests/ios-home-screen.yaml || status=$?
           maestro hierarchy > home-hierarchy.txt || true
           sleep 5
           xcrun simctl io "$DEVICE_ID" screenshot home-dot-clock.png
           xcrun simctl spawn "$DEVICE_ID" log show --last 10m --style compact --predicate 'processImagePath CONTAINS "Widgetem"' > home-native.log || true
           cp -R "$HOME/.maestro/tests" maestro-debug || true
+          exit "$status"
 
       - uses: actions/upload-artifact@v7.0.2
         if: always()
