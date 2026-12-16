@@ -1,6 +1,7 @@
-const { withXcodeProject } = require('expo/config-plugins');
+const { withFinalizedMod } = require('expo/config-plugins');
 const fs = require('node:fs');
 const path = require('node:path');
+const xcode = require('xcode');
 
 const widgetNames = [
   'DotClock',
@@ -161,26 +162,34 @@ struct ${name}: Widget {
 }
 
 module.exports = function withNativeWidgets(config) {
-  return withXcodeProject(config, async (config) => {
+  return withFinalizedMod(config, ['ios', async (config) => {
     const projectRoot = config.modRequest.platformProjectRoot;
     const targetRoot = path.join(projectRoot, 'ExpoWidgetsTarget');
-    const xcodeProject = config.modResults;
-    const mainTargetUuid = xcodeProject.getFirstTarget().uuid;
+    const projectPath = path.join(
+      projectRoot,
+      `${config.modRequest.projectName}.xcodeproj`,
+      'project.pbxproj',
+    );
+    const xcodeProject = xcode.project(projectPath);
+    xcodeProject.parseSync();
     const extensionTargetUuid = xcodeProject.findTargetKey('ExpoWidgetsTarget');
+    if (!extensionTargetUuid) {
+      throw new Error('ExpoWidgetsTarget must exist before native widgets are configured.');
+    }
     const mainGroup = xcodeProject.getFirstProject().firstProject.mainGroup;
 
     for (const name of widgetNames) {
       await fs.promises.writeFile(path.join(targetRoot, `${name}.swift`), widgetSource(name));
     }
 
-    for (const filename of ['WidgetemShared.swift', 'NativeWidgetView.swift', 'WidgetemDataModule.swift']) {
+    for (const filename of ['WidgetemShared.swift', 'NativeWidgetView.swift']) {
       const source = path.join(config.modRequest.projectRoot, 'native', filename);
       const destination = path.join(targetRoot, filename);
       await fs.promises.copyFile(source, destination);
       xcodeProject.addSourceFile(destination, { target: extensionTargetUuid }, mainGroup);
-      xcodeProject.addSourceFile(destination, { target: mainTargetUuid }, mainGroup);
     }
 
+    await fs.promises.writeFile(projectPath, xcodeProject.writeSync());
     return config;
-  });
+  }]);
 };

@@ -15,6 +15,10 @@ const weatherUpdater = readFileSync(
 const appTabs = readFileSync(new URL('../components/app-tabs.tsx', import.meta.url), 'utf8');
 const homeScreen = readFileSync(new URL('../screens/home/index.tsx', import.meta.url), 'utf8');
 const weatherProvider = readFileSync(new URL('../hooks/use-weather.tsx', import.meta.url), 'utf8');
+const xcodeProject = readFileSync(
+  new URL('../../ios/Widgetem.xcodeproj/project.pbxproj', import.meta.url),
+  'utf8',
+);
 
 test('native widget sync checks the Expo module registry instead of legacy NativeModules', () => {
   for (const source of [widgetUpdater, weatherUpdater]) {
@@ -77,6 +81,19 @@ test('all 17 widgets use native SwiftUI views instead of the JavaScript renderer
     );
     assert.doesNotMatch(source, /WidgetsDynamicView|evaluateLayout|WidgetsLayoutRegistry/);
   }
+});
+
+test('shared native views compile in the widget extension instead of the app target', () => {
+  const sourceBlocks = [...xcodeProject.matchAll(/\/\* Sources \*\/ = \{[\s\S]*?\n\t\t\};/g)].map(
+    ([block]) => block,
+  );
+  const extensionSources = sourceBlocks.find((block) => block.includes('index.swift in Sources'));
+  const appSources = sourceBlocks.find((block) => block.includes('AppDelegate.swift in Sources'));
+  assert.ok(extensionSources);
+  assert.ok(appSources);
+  assert.match(extensionSources, /WidgetemShared\.swift in Sources/);
+  assert.match(extensionSources, /NativeWidgetView\.swift in Sources/);
+  assert.doesNotMatch(appSources, /WidgetemShared|NativeWidgetView/);
 });
 
 test('home resynchronizes widgets when the app returns to the foreground', () => {

@@ -694,13 +694,17 @@ func nativeMorse(_ value: Int) -> String {
   return String(value).compactMap { patterns[Int(String($0))] }.joined(separator: " ")
 }
 
+func nativeISODate(_ value: String) -> Date? {
+  NativeFormatters.iso.date(from: value) ?? NativeFormatters.localISO.date(from: value)
+}
+
 func nativeShortTime(_ iso: String) -> String {
-  guard let date = NativeFormatters.iso.date(from: iso) else { return "--:--" }
+  guard let date = nativeISODate(iso) else { return "--:--" }
   return NativeFormatters.timeShort.string(from: date).uppercased()
 }
 
 func nativeGoldenHour(_ iso: String, offset: TimeInterval) -> String {
-  guard let date = NativeFormatters.iso.date(from: iso) else { return "--:--" }
+  guard let date = nativeISODate(iso) else { return "--:--" }
   return NativeFormatters.timeShort.string(from: date.addingTimeInterval(offset)).uppercased()
 }
 

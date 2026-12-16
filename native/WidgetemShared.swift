@@ -188,6 +188,13 @@ enum NativeFormatters {
     formatter.formatOptions = [.withFullDate, .withTime, .withTimeZone]
     return formatter
   }()
+
+  static let localISO: DateFormatter = {
+    let formatter = DateFormatter()
+    formatter.dateFormat = "yyyy-MM-dd'T'HH:mm"
+    formatter.locale = Locale(identifier: "en_US_POSIX")
+    return formatter
+  }()
 }
 
 struct NativeCalendarDay {
