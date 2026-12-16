@@ -1,6 +1,7 @@
 import SwiftUI
 import WidgetKit
 
+@available(iOS 17.0, *)
 struct NativeWidgetView: View {
   let name: String
   let date: Date

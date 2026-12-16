@@ -29,7 +29,7 @@ jobs:
           for name in "${names[@]}"; do
             files+=("ios/ExpoWidgetsTarget/${name}.swift")
           done
-          xcrun --sdk iphoneos swiftc -typecheck -swift-version 5 -target arm64-apple-ios17.0 "${files[@]}"
+          xcrun --sdk iphoneos swiftc -typecheck -swift-version 5 -target arm64-apple-ios16.4 "${files[@]}"
 
       - name: Install CocoaPods dependencies
         working-directory: ios

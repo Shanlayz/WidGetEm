@@ -130,6 +130,7 @@ struct ${name}TimelineProvider: AppIntentTimelineProvider {
   }
 }
 
+@available(iOS 17.0, *)
 struct ${name}EntryView: View {
   var entry: ${name}TimelineProvider.Entry
 
