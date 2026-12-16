@@ -276,7 +276,7 @@ struct NativeWidgetView: View {
         .frame(width: 108, height: 100)
       }
       HStack(spacing: 3) {
-        ForEach(nativeWeekDays(date), id: \.offset) { index, day in
+        ForEach(nativeWeekDays(date), id: \.offset) { day in
           VStack(spacing: 5) {
             Text(day.weekday)
               .font(.system(size: 8, weight: .semibold))
@@ -694,7 +694,10 @@ func nativeWeekDays(_ date: Date) -> [(offset: Int, weekday: String, day: Int, t
 
 func nativeMorse(_ value: Int) -> String {
   let patterns = ["-----", ".----", "..---", "...--", "....-", ".....", "-....", "--...", "---..", "----."]
-  return String(value).compactMap { patterns[Int(String($0))] }.joined(separator: " ")
+  return String(value).compactMap { character -> String? in
+    guard let index = Int(String(character)), patterns.indices.contains(index) else { return nil }
+    return patterns[index]
+  }.joined(separator: " ")
 }
 
 func nativeISODate(_ value: String) -> Date? {
