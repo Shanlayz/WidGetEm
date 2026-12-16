@@ -21,23 +21,19 @@ jobs:
       - name: Generate native iOS project
         run: npx expo prebuild --platform ios --no-install
 
+      - name: Type-check native widget Swift
+        run: |
+          set -euo pipefail
+          names=(DotClock YearProgress RetroCalendar MorseClock MinimalDateTime Dayloader MinimalCalendar MonthProgress CurrentWeather ModernWeatherCalendar HourlyForecast WeeklyWeather SunTimes LockWeather LockClock LockYearProgress LockCalendar)
+          files=(ios/ExpoWidgetsTarget/NativeWidgetView.swift ios/ExpoWidgetsTarget/WidgetemShared.swift)
+          for name in "${names[@]}"; do
+            files+=("ios/ExpoWidgetsTarget/${name}.swift")
+          done
+          xcrun --sdk iphoneos swiftc -typecheck -swift-version 5 -target arm64-apple-ios17.0 "${files[@]}"
+
       - name: Install CocoaPods dependencies
         working-directory: ios
         run: pod install
-
-      - name: Compile widget extension
-        run: >
-          xcodebuild
-          -workspace ios/Widgetem.xcworkspace
-          -target ExpoWidgetsTarget
-          -configuration Release
-          -destination generic/platform=iOS
-          -derivedDataPath build
-          CODE_SIGNING_ALLOWED=NO
-          CODE_SIGNING_REQUIRED=NO
-          CODE_SIGN_IDENTITY=""
-          DEVELOPMENT_TEAM=""
-          build
 
       - name: Build unsigned device app
         run: >
