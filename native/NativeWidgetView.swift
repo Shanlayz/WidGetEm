@@ -261,7 +261,8 @@ struct NativeWidgetView: View {
           }
           .padding(12)
         }
-        .frame(maxWidth: .infinity, height: 90)
+        .frame(maxWidth: .infinity)
+        .frame(height: 90)
         ZStack {
           RoundedRectangle(cornerRadius: 18).fill(Color(hex: 0xF4F4F5))
           VStack(spacing: 4) {
