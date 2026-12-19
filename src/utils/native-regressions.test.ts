@@ -39,12 +39,14 @@ test('native widget sync coalesces reloads into one WidgetKit refresh', () => {
   assert.doesNotMatch(weatherUpdater, /ModernWeatherCalendar\.reload\(\)/);
 });
 
-test('native clock providers request a fresh timeline every minute without placeholders', () => {
+test('native clock providers contain minute entries for 24 hours without placeholders', () => {
   const dotClock = readFileSync(
     new URL('../../ios/ExpoWidgetsTarget/DotClock.swift', import.meta.url),
     'utf8',
   );
-  assert.match(dotClock, /byAdding: \.minute, value: 1/);
+  assert.match(dotClock, /0\.\.\.1440/);
+  assert.match(dotClock, /byAdding: \.minute, value: index/);
+  assert.match(dotClock, /policy: \.atEnd/);
   assert.doesNotMatch(dotClock, /WidgetsLayoutRegistry\.initialProps/);
   assert.doesNotMatch(dotClock, /WidgetsDynamicView/);
 });
@@ -94,6 +96,18 @@ test('shared native views compile in the widget extension instead of the app tar
   assert.match(extensionSources, /WidgetemShared\.swift in Sources/);
   assert.match(extensionSources, /NativeWidgetView\.swift in Sources/);
   assert.doesNotMatch(appSources, /WidgetemShared|NativeWidgetView/);
+});
+
+test('native compact layouts avoid clipped content and locale-dependent calendars', () => {
+  const nativeView = readFileSync(
+    new URL('../../ios/ExpoWidgetsTarget/NativeWidgetView.swift', import.meta.url),
+    'utf8',
+  );
+  assert.match(nativeView, /frame\(width: 26, height: 26\)/);
+  assert.match(nativeView, /prefix\(isSmall \? 3 : 4\)/);
+  assert.match(nativeView, /daysFromSunday/);
+  assert.match(nativeView, /count == 42/);
+  assert.match(nativeView, /HStack\(spacing: 12\) \{\s*NativeLabelDot\(color: Color\(hex: 0x3B82F6\)/);
 });
 
 test('home resynchronizes widgets when the app returns to the foreground', () => {

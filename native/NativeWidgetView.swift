@@ -65,7 +65,7 @@ struct NativeWidgetView: View {
   }
 
   private var morseClock: some View {
-    VStack(alignment: .leading, spacing: 8) {
+    VStack(alignment: .leading, spacing: 5) {
       Text("MORSE")
         .font(.system(size: 9, weight: .semibold))
         .foregroundStyle(palette.secondary)
@@ -86,12 +86,12 @@ struct NativeWidgetView: View {
         Image(systemName: "bolt.fill").foregroundStyle(palette.secondary)
         ForEach(0..<7) { _ in Circle().fill(palette.accent).frame(width: 5, height: 5) }
       }
-      VStack(alignment: .leading, spacing: 5) {
+      HStack(spacing: 12) {
         NativeLabelDot(color: Color(hex: 0x3B82F6), label: "TODAY", palette: palette)
         NativeLabelDot(color: Color(hex: 0xF59E0B), label: "THIS WEEK", palette: palette)
       }
     }
-    .padding(12)
+    .padding(10)
   }
 
   private var minimalDateTime: some View {
@@ -239,17 +239,17 @@ struct NativeWidgetView: View {
 
   private var modernWeatherCalendar: some View {
     let weather = WidgetemShared.weather()
-    return VStack(spacing: 12) {
+    return VStack(spacing: 8) {
       HStack(spacing: 12) {
         ZStack {
           RoundedRectangle(cornerRadius: 18).fill(palette.muted)
-          VStack(alignment: .leading, spacing: 8) {
+          VStack(alignment: .leading, spacing: 6) {
             Text(nativeWeekday(date))
               .font(.system(size: 9, weight: .semibold))
               .foregroundStyle(palette.secondary)
             HStack(alignment: .lastTextBaseline, spacing: 5) {
               Text("\(nativeHour(date)):\(nativeMinutes(date))")
-                .font(.system(size: 28, weight: .bold, design: .monospaced))
+                .font(.system(size: 26, weight: .bold, design: .monospaced))
                 .foregroundStyle(palette.foreground)
               Text(nativePeriod(date))
                 .font(.system(size: 11, weight: .bold))
@@ -259,79 +259,88 @@ struct NativeWidgetView: View {
               .font(.system(size: 8, weight: .semibold))
               .foregroundStyle(palette.accent)
           }
-          .padding(14)
+          .padding(12)
         }
-        .frame(width: 148, height: 100)
+        .frame(maxWidth: .infinity, height: 90)
         ZStack {
           RoundedRectangle(cornerRadius: 18).fill(Color(hex: 0xF4F4F5))
-          VStack(spacing: 5) {
+          VStack(spacing: 4) {
             Image(systemName: weather.conditionIcon).foregroundStyle(palette.accent)
             Text("\(Int(weather.temperature.rounded()))°")
-              .font(.system(size: 25, weight: .bold))
+              .font(.system(size: 24, weight: .bold))
               .foregroundStyle(Color(hex: 0x18181B))
             Text("H \(Int(weather.high.rounded()))°  L \(Int(weather.low.rounded()))°")
               .font(.system(size: 8, weight: .semibold))
               .foregroundStyle(Color(hex: 0x52525B))
           }
         }
-        .frame(width: 108, height: 100)
+        .frame(width: 108, height: 90)
       }
-      HStack(spacing: 3) {
+      HStack(spacing: 0) {
         ForEach(nativeWeekDays(date), id: \.offset) { day in
-          VStack(spacing: 5) {
+          VStack(spacing: 3) {
             Text(day.weekday)
               .font(.system(size: 8, weight: .semibold))
               .foregroundStyle(palette.secondary)
             ZStack {
               if day.today { Circle().fill(palette.accent) }
               Text("\(day.day)")
-                .font(.system(size: 11, weight: day.today ? .bold : .medium))
+                .font(.system(size: 10, weight: day.today ? .bold : .medium))
                 .foregroundStyle(day.today ? palette.background : palette.foreground)
             }
-            .frame(width: 29, height: 29)
+            .frame(width: 26, height: 26)
             RoundedRectangle(cornerRadius: 1)
               .fill(palette.accent)
-              .frame(width: 22, height: 2)
+              .frame(width: 20, height: 2)
               .opacity(day.today ? 1 : 0)
           }
-          .frame(width: 39)
+          .frame(maxWidth: .infinity)
         }
       }
+      .frame(maxWidth: .infinity)
     }
-    .padding(12)
+    .padding(10)
   }
 
   private var hourlyForecast: some View {
     let weather = WidgetemShared.weather()
-    return VStack(alignment: .leading, spacing: 12) {
-      Text("NEXT HOURS · \(weather.locationName.uppercased())")
-        .font(.system(size: 9, weight: .semibold))
+    return VStack(alignment: .leading, spacing: isSmall ? 8 : 12) {
+      Text(isSmall ? "NEXT HOURS" : "NEXT HOURS · \(weather.locationName.uppercased())")
+        .font(.system(size: isSmall ? 8 : 9, weight: .semibold))
         .foregroundStyle(palette.secondary)
+        .lineLimit(1)
+        .minimumScaleFactor(0.75)
       if weather.hourly.isEmpty {
         Text("Forecast unavailable")
           .font(.system(size: 11, weight: .medium))
           .foregroundStyle(palette.secondary)
       } else {
-        HStack(spacing: 12) {
-          ForEach(weather.hourly.prefix(4), id: \.time) { hour in
-            VStack(spacing: 5) {
+        HStack(spacing: isSmall ? 8 : 12) {
+          ForEach(weather.hourly.prefix(isSmall ? 3 : 4), id: \.time) { hour in
+            VStack(spacing: 4) {
               Text(nativeShortTime(hour.time))
-                .font(.system(size: 8, weight: .medium))
+                .font(.system(size: isSmall ? 7 : 8, weight: .medium))
                 .foregroundStyle(palette.secondary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.75)
               Image(systemName: nativeConditionIcon(hour.weatherCode))
                 .foregroundStyle(palette.accent)
               Text("\(Int(hour.temperature.rounded()))°")
-                .font(.system(size: 16, weight: .bold))
+                .font(.system(size: isSmall ? 14 : 16, weight: .bold))
                 .foregroundStyle(palette.foreground)
+                .lineLimit(1)
               Text("\(hour.precipitationProbability)%")
-                .font(.system(size: 8))
+                .font(.system(size: isSmall ? 7 : 8))
                 .foregroundStyle(palette.secondary)
+                .lineLimit(1)
             }
+            .frame(maxWidth: .infinity)
           }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
       }
     }
-    .padding(16)
+    .padding(isSmall ? 12 : 16)
   }
 
   private var weeklyWeather: some View {
@@ -673,7 +682,11 @@ func nativeDayloaderValues(_ date: Date, start: Int, end: Int) -> (percent: Int,
 
 func nativeCalendarDays(_ date: Date, count: Int) -> [NativeCalendarDay] {
   let calendar = Calendar.current
-  let startOfWeek = calendar.date(from: calendar.dateComponents([.yearForWeekOfYear, .weekOfYear], from: date))!
+  let reference = count == 42
+    ? calendar.date(from: calendar.dateComponents([.year, .month], from: date))!
+    : date
+  let daysFromSunday = calendar.component(.weekday, from: reference) - 1
+  let startOfWeek = calendar.date(byAdding: .day, value: -daysFromSunday, to: reference)!
   return (0..<count).map { index in
     let day = calendar.date(byAdding: .day, value: index, to: startOfWeek)!
     return NativeCalendarDay(

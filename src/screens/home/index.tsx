@@ -67,23 +67,26 @@ export function HomeScreen() {
   }, []);
 
   useEffect(() => {
+    if (!ready) {
+      return;
+    }
+
+    const synchronize = () => {
+      setNow(new Date());
+      void syncWidgets(new Date(), theme);
+    };
+    synchronize();
     const subscription = AppState.addEventListener('change', (state) => {
       if (state === 'active') {
-        setNow(new Date());
+        synchronize();
       }
     });
     return () => subscription.remove();
-  }, []);
+  }, [ready, theme]);
 
   useEffect(() => {
     syncTheme(theme);
   }, [syncTheme, theme]);
-
-  useEffect(() => {
-    if (ready) {
-      void syncWidgets(now, theme);
-    }
-  }, [now, ready, theme]);
 
   const handleSync = async () => {
     const current = new Date();

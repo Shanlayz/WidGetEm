@@ -124,9 +124,18 @@ struct ${name}TimelineProvider: AppIntentTimelineProvider {
   }
 
   func timeline(for configuration: ${name}ConfigurationAppIntent, in context: Context) async -> Timeline<${name}TimelineEntry> {
-    let entry = currentEntry(configuration: configuration)
-    let nextMinute = Calendar.current.date(byAdding: .minute, value: 1, to: entry.date)!
-    return Timeline(entries: [entry], policy: .after(nextMinute))
+    let calendar = Calendar.current
+    let now = Date()
+    let start = calendar.date(bySetting: .second, value: 0, of: now) ?? now
+    let entries = (0...1440).map { index in
+      ${name}TimelineEntry(
+        date: calendar.date(byAdding: .minute, value: index, to: start)!,
+        name: "${name}",
+        entryIndex: index,
+        configuration: configuration
+      )
+    }
+    return Timeline(entries: entries, policy: .atEnd)
   }
 }
 
